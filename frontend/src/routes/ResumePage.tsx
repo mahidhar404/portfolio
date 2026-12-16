@@ -61,9 +61,12 @@ export function ResumePage() {
           {profile.current_city ? (
             <span>{[profile.current_city, profile.country].filter(Boolean).join(", ")}</span>
           ) : null}
-          {data.social_links.map((link) => (
-            <span key={link.id}>{link.url.replace(/^https?:\/\//, "")}</span>
-          ))}
+          {data.social_links
+            // A mailto: link would just repeat the email printed above it.
+            .filter((link) => !link.url.startsWith("mailto:"))
+            .map((link) => (
+              <span key={link.id}>{link.url.replace(/^https?:\/\/(www\.)?/, "")}</span>
+            ))}
         </p>
       </header>
 

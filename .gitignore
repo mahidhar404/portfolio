@@ -38,3 +38,7 @@ test-results/
 .vscode/
 *.swp
 *.jsonl
+
+# Your real resume data — never commit this to a public repo.
+my-resume.json
+*-resume.json
