@@ -19,6 +19,7 @@ Once it is deployed, updating your portfolio means editing a form, never editing
 - [Adding a new resume section](#adding-a-new-resume-section)
 - [Everyday commands](#everyday-commands)
 - [How the pieces fit](#how-the-pieces-fit)
+- [Working on this with Claude Code](#working-on-this-with-claude-code)
 
 ---
 
@@ -299,6 +300,37 @@ under what heading is decided entirely by **Site settings → sections** in the 
 
 Deeper detail: [`ARCHITECTURE.md`](ARCHITECTURE.md). Decisions and their reasoning:
 [`DECISIONS.md`](DECISIONS.md).
+
+---
+
+## Working on this with Claude Code
+
+`.claude/` configures an agent to work on this repo safely. It is not required to run or
+deploy anything — ignore the directory entirely if you do not use Claude Code.
+
+| | |
+|---|---|
+| `CLAUDE.md` | Only facts you cannot read off the code. No stack inventory, no directory map. |
+| `settings.json` | Deny rules for the irreversible, plus the hooks below. |
+| `hooks/verify.sh` | Runs the fast checks when source changed, and **exits 2** on failure. |
+| `hooks/format-edit.sh` | Formats the one file just edited. |
+| `skills/` | `add-section`, `sync-resume`, `verify`, and two maintenance loops. |
+| `agents/` | A fresh-context reviewer that scores a change and can fail it outright. |
+| `LOOPS.md` | Which recurring tasks were worth automating — and which were not. |
+
+Two of those deserve a note.
+
+The **exit code 2** in `verify.sh` is the whole point of it. `ruff`, `mypy`, `pytest` and
+`tsc` all exit 1 on failure, and a hook exiting 1 is only a warning — the task still gets
+reported complete. Exit 2 blocks that and hands the failure back to the model, so a turn
+cannot end over a red suite. It is scoped to the half that changed and skips the slow
+gates, because a hook that costs two minutes per turn is a hook you will switch off.
+
+The **deny rules** cover exactly one category: things that cannot be taken back. Force-adding
+an ignored file to this public repo, rewriting published history, wiping untracked files.
+Editing the generated API types is *not* on the list, even though it is forbidden — CI
+already catches it, so it stays guidance. A deny list that grows past the irreversible stops
+being read.
 
 ---
 
