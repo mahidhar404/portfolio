@@ -1,6 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
+import { ApiError } from "@/api/client";
 import { useProject } from "@/api/hooks";
 import type { ProjectDetail } from "@/api/types";
 import { Image } from "@/components/ui/Image";
@@ -10,10 +11,12 @@ import { Tag } from "@/components/ui/Tag";
 import { formatRange, mediaUrl } from "@/lib/format";
 import { useDocumentHead } from "@/lib/useDocumentHead";
 
+import { LoadFailure } from "./LoadFailure";
+
 export function ProjectDetailPage() {
   const { slug = "" } = useParams<{ slug: string }>();
   const { t, i18n } = useTranslation();
-  const { data: project, isPending } = useProject(slug);
+  const { data: project, isPending, error, refetch } = useProject(slug);
 
   useDocumentHead({
     title: project ? `${project.title} — ${t("sections.projects")}` : t("common.loading"),
@@ -42,11 +45,16 @@ export function ProjectDetailPage() {
     );
   }
 
+  // A sleeping backend is not a missing project: only a 404 says that.
+  if (!project && error && !(error instanceof ApiError && error.status === 404)) {
+    return <LoadFailure error={error} onRetry={() => void refetch()} />;
+  }
+
   if (!project) {
     return (
       <div className="mx-auto max-w-lg px-5 py-32 text-center">
         <h1 className="font-display text-2xl font-semibold">{t("error.projectMissing")}</h1>
-        <Link to="/projects" className="mt-4 inline-block text-brand hover:underline">
+        <Link to="/#projects" className="mt-4 inline-block text-brand hover:underline">
           ← {t("common.backToProjects")}
         </Link>
       </div>
@@ -58,7 +66,7 @@ export function ProjectDetailPage() {
   return (
     <article data-hue="rani" className="mx-auto max-w-3xl px-5 py-14">
       <Link
-        to="/projects"
+        to="/#projects"
         className="mb-6 inline-block py-1 font-display font-medium text-muted hover:text-ink"
       >
         ← {t("common.backToProjects")}

@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 
 import { ApiError, fieldErrors } from "@/api/client";
@@ -14,6 +14,7 @@ export function ContactSection({ data, id, title, eyebrow }: SectionProps) {
   const { t } = useTranslation();
   const [form, setForm] = useState(EMPTY);
   const mutation = useSendMessage();
+  const sending = useRef(false);
   const { profile, social_links: socialLinks } = data;
 
   const serverErrors = fieldErrors(mutation.error);
@@ -21,7 +22,15 @@ export function ContactSection({ data, id, title, eyebrow }: SectionProps) {
 
   function handleSubmit(event: FormEvent<HTMLFormElement>): void {
     event.preventDefault();
-    mutation.mutate(form, { onSuccess: () => setForm(EMPTY) });
+    // The button is only disabled on the next render, which a double click beats.
+    if (sending.current) return;
+    sending.current = true;
+    mutation.mutate(form, {
+      onSuccess: () => setForm(EMPTY),
+      onSettled: () => {
+        sending.current = false;
+      },
+    });
   }
 
   function update(field: keyof typeof EMPTY, value: string): void {

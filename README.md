@@ -281,7 +281,7 @@ Lighthouse, before the 3D redesign (not yet measured again):
 | Best Practices | 100 | 100 |
 | SEO | 100 | 100 |
 
-Tests: 186 backend, 124 frontend, 62 end-to-end across desktop and mobile viewports.
+Tests: 186 backend, 125 frontend, 73 end-to-end across desktop and mobile viewports.
 Initial JavaScript is 137 kB gzipped; CI fails the build above 200 kB.
 
 Accessibility is not a one-off audit — axe-core runs against every route in both themes on every

@@ -152,8 +152,8 @@ build.
 | Layer | Tool | Count | What it protects |
 |---|---|---|---|
 | Backend | pytest + factory_boy | 186 | Models, privacy, permissions, throttling, import idempotency, admin pages, aggregate query count |
-| Frontend | Vitest + RTL + MSW | 124 | Sections, empty states, contract guards, theme, palette, contact form |
-| E2E | Playwright | 62 | Real build + real API, desktop and mobile, no horizontal scroll, no console errors |
+| Frontend | Vitest + RTL + MSW | 125 | Sections, empty states, contract guards, theme, palette, contact form |
+| E2E | Playwright | 73 | Real build + real API, desktop and mobile, no horizontal scroll, no console errors |
 
 Three tests are load-bearing for the project's central claims:
 

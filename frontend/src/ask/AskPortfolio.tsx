@@ -96,7 +96,7 @@ export function AskPortfolio({ data, onAnswer }: AskPortfolioProps) {
             ) : (
               <p className="py-4">{t("ask.nothing")}</p>
             )}
-            <p className="border-t border-rule py-3 text-[0.95rem] text-faint">
+            <p className="border-t border-rule py-3 text-[0.95rem] wrap-anywhere text-faint">
               {answer.missing.length > 0
                 ? `${t("ask.missing", { words: answer.missing.slice(0, 5).join(", ") })} `
                 : ""}

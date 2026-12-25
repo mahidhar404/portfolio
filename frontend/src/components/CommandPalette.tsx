@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import type { Portfolio } from "@/api/types";
 import { cn } from "@/lib/cn";
+import { useSectionTitle } from "@/lib/useSectionTitle";
 
 interface Entry {
   id: string;
@@ -24,20 +25,16 @@ interface Entry {
 export function CommandPalette({ data }: { data: Portfolio }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const titleOf = useSectionTitle(data);
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
   const entries = useMemo<Entry[]>(() => {
     const sections: Entry[] = data.section_order.map((key) => ({
       id: `section-${key}`,
-      label: t(`sections.${key}`, { defaultValue: key }),
+      label: titleOf(key),
       group: t("palette.sections"),
-      run: () => {
-        void navigate("/");
-        requestAnimationFrame(() => {
-          document.getElementById(key)?.scrollIntoView({ behavior: "smooth", block: "start" });
-        });
-      },
+      run: () => void navigate(`/#${key}`),
     }));
     const projects: Entry[] = data.projects.map((project) => ({
       id: `project-${project.slug}`,
@@ -46,7 +43,7 @@ export function CommandPalette({ data }: { data: Portfolio }) {
       run: () => void navigate(`/projects/${project.slug}`),
     }));
     return [...sections, ...projects];
-  }, [data.section_order, data.projects, navigate, t]);
+  }, [data.section_order, data.projects, navigate, t, titleOf]);
 
   const close = useCallback(() => {
     setOpen(false);

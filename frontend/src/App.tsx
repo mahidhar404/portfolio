@@ -1,11 +1,12 @@
-import { lazy, Suspense, useEffect } from "react";
-import { Route, Routes, useLocation } from "react-router-dom";
+import { lazy, Suspense } from "react";
+import { Link, Route, Routes } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import { usePortfolio } from "@/api/hooks";
 import { Header } from "@/components/Header";
 import { SectionSkeleton } from "@/components/ui/Skeleton";
 import { useBrandColors } from "@/lib/useBrandColors";
+import { useScrollOnNavigate } from "@/lib/useScrollOnNavigate";
 import { HomePage } from "@/routes/HomePage";
 
 // Route-level code splitting: the homepage ships in the initial bundle, the
@@ -27,25 +28,10 @@ const NotFoundPage = lazy(() =>
   import("@/routes/NotFoundPage").then((m) => ({ default: m.NotFoundPage })),
 );
 
-/** Anchor links from another route need a scroll once the target exists. */
-function useHashScroll(): void {
-  const { hash, pathname } = useLocation();
-  useEffect(() => {
-    if (!hash) {
-      window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
-      return;
-    }
-    const id = hash.slice(1);
-    requestAnimationFrame(() => {
-      document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-  }, [hash, pathname]);
-}
-
 export function App() {
   const { t } = useTranslation();
   const { data } = usePortfolio();
-  useHashScroll();
+  useScrollOnNavigate(data !== undefined);
   useBrandColors(data?.settings.primary_color, data?.settings.accent_color);
 
   return (
@@ -85,9 +71,22 @@ export function App() {
             <p>
               © {new Date().getFullYear()} {data.profile.full_name}
             </p>
-            <p>
-              {t("nav.resume")} · {data.social_links.map((link) => link.platform).join(" · ")}
-            </p>
+            <nav aria-label={t("nav.footer")} className="flex flex-wrap gap-x-5 gap-y-1">
+              <Link to="/resume" className="py-1 hover:text-ink hover:underline">
+                {t("nav.resume")}
+              </Link>
+              {data.social_links.map((link) => (
+                <a
+                  key={link.id}
+                  href={link.url}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="py-1 hover:text-ink hover:underline"
+                >
+                  {link.platform}
+                </a>
+              ))}
+            </nav>
           </div>
         </footer>
       ) : null}

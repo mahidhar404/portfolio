@@ -7,11 +7,16 @@ import { CommandPalette } from "@/components/CommandPalette";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { cn } from "@/lib/cn";
 import { useScrollSpy } from "@/lib/useScrollSpy";
+import { useSectionTitle } from "@/lib/useSectionTitle";
 
 export function Header({ data }: { data: Portfolio }) {
   const { t } = useTranslation();
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
+  const titleOf = useSectionTitle(data);
+  // As many as fit, and always the way to get in touch.
+  const inBar = data.section_order.filter((key) => key !== "contact").slice(0, 6);
+  if (data.section_order.includes("contact")) inBar.push("contact");
   const onHome = location.pathname === "/";
   const active = useScrollSpy(onHome ? data.section_order : []);
 
@@ -24,18 +29,18 @@ export function Header({ data }: { data: Portfolio }) {
 
         <nav aria-label={t("nav.menu")} className="hidden lg:block">
           <ul className="flex items-center gap-0.5">
-            {data.section_order.slice(0, 6).map((key) => (
+            {inBar.map((key) => (
               <li key={key}>
-                <a
-                  href={onHome ? `#${key}` : `/#${key}`}
-                  aria-current={active === key ? "location" : undefined}
+                <Link
+                  to={`/#${key}`}
+                  aria-current={onHome && active === key ? "location" : undefined}
                   className={cn(
                     "rounded-lg px-3 py-2 text-base transition-colors",
-                    active === key && onHome ? "bg-raised text-ink" : "text-muted hover:text-ink",
+                    onHome && active === key ? "bg-raised text-ink" : "text-muted hover:text-ink",
                   )}
                 >
-                  {t(`sections.${key}`, { defaultValue: key })}
-                </a>
+                  {titleOf(key)}
+                </Link>
               </li>
             ))}
             <li>
@@ -69,13 +74,13 @@ export function Header({ data }: { data: Portfolio }) {
           <ul className="mx-auto grid max-w-7xl grid-cols-2 gap-1 px-5 py-3 sm:grid-cols-3">
             {data.section_order.map((key) => (
               <li key={key}>
-                <a
-                  href={onHome ? `#${key}` : `/#${key}`}
+                <Link
+                  to={`/#${key}`}
                   onClick={() => setMenuOpen(false)}
                   className="block rounded-xl px-2 py-2.5 font-display font-medium text-muted hover:text-ink"
                 >
-                  {t(`sections.${key}`, { defaultValue: key })}
-                </a>
+                  {titleOf(key)}
+                </Link>
               </li>
             ))}
             <li>

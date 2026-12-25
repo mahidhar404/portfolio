@@ -111,6 +111,16 @@ describe("Header", () => {
     expect(screen.getAllByRole("link", { name: "Experience" }).length).toBeGreaterThan(0);
   });
 
+  it("uses the label set in the admin, and always offers contact", () => {
+    const data = makePortfolio({
+      section_order: ["about", "experience", "contact"],
+      settings: { sections: [{ key: "experience", enabled: true, label: "Work" }] },
+    });
+    renderWithProviders(<Header data={data} />);
+    expect(screen.getByRole("link", { name: "Work" })).toHaveAttribute("href", "/#experience");
+    expect(screen.getByRole("link", { name: "Contact" })).toHaveAttribute("href", "/#contact");
+  });
+
   it("shows the site title from the database", () => {
     const data = makePortfolio({ settings: { site_title: "Some Other Name" } });
     renderWithProviders(<Header data={data} />);
