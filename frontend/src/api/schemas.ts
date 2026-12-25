@@ -8,7 +8,7 @@
  */
 import { z } from "zod";
 
-import type { Portfolio, ProjectDetail } from "./types";
+import type { Portfolio, PostDetail, ProjectDetail } from "./types";
 
 const nullableString = z.string().nullable().optional();
 const nullableUrl = z.string().nullable().optional();
@@ -78,7 +78,22 @@ const projectBase = z.object({
   live_url: z.string().optional(),
   is_featured: z.boolean().optional(),
   metrics: z.record(z.string(), z.unknown()).optional(),
+  problem: z.string().optional(),
+  decision: z.string().optional(),
+  evidence: z.string().optional(),
+  lesson: z.string().optional(),
 });
+
+const post = z.object({
+  id: z.number(),
+  title: z.string(),
+  slug: z.string(),
+  summary: z.string(),
+  published_on: z.string(),
+  reading_minutes: z.number(),
+});
+
+const postDetail = post.extend({ body: z.string() });
 
 const projectDetail = projectBase.extend({
   description: z.string().optional(),
@@ -210,6 +225,8 @@ export const portfolioSchema = z.object({
       slides_url: z.string().optional(),
     }),
   ),
+  // A frontend can go live minutes before its backend, which then sends no posts yet.
+  posts: z.array(post).default([]),
   references: z.array(
     z.object({
       id: z.number(),
@@ -238,6 +255,10 @@ export function parsePortfolio(data: unknown): Portfolio {
 
 export function parseProjectDetail(data: unknown): ProjectDetail {
   return projectDetail.parse(data) as unknown as ProjectDetail;
+}
+
+export function parsePostDetail(data: unknown): PostDetail {
+  return postDetail.parse(data);
 }
 
 export const contactResponseSchema = z.object({ detail: z.string() });

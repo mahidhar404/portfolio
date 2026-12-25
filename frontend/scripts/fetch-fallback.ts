@@ -27,23 +27,28 @@ function siteOrigin(): string {
   return "http://localhost:5173";
 }
 
-interface ProjectLike {
+interface Sluggable {
   slug?: unknown;
 }
 
-/** A sitemap of the real routes, including one entry per project. */
+/** A sitemap of the real routes, including one entry per project and post. */
 async function writeSitemap(payload: unknown): Promise<void> {
   const origin = siteOrigin();
   const today = new Date().toISOString().slice(0, 10);
 
-  const staticPaths = ["/", "/projects", "/resume"];
-  const projects = (payload as { projects?: ProjectLike[] } | null)?.projects ?? [];
-  const projectPaths = projects
-    .map((project) => project.slug)
-    .filter((slug): slug is string => typeof slug === "string" && slug.length > 0)
-    .map((slug) => `/projects/${slug}`);
+  const staticPaths = ["/", "/projects", "/blog", "/resume"];
+  const { projects = [], posts = [] } = (payload ?? {}) as {
+    projects?: Sluggable[];
+    posts?: Sluggable[];
+  };
+  const pathsOf = (entries: Sluggable[], base: string) =>
+    entries
+      .map((entry) => entry.slug)
+      .filter((slug): slug is string => typeof slug === "string" && slug.length > 0)
+      .map((slug) => `${base}/${slug}`);
 
-  const urls = [...staticPaths, ...projectPaths]
+  const paths = [...staticPaths, ...pathsOf(projects, "/projects"), ...pathsOf(posts, "/blog")];
+  const urls = paths
     .map(
       (path) =>
         `  <url>\n    <loc>${origin}${path}</loc>\n` +
@@ -68,9 +73,7 @@ async function writeSitemap(payload: unknown): Promise<void> {
     "utf8",
   );
 
-  process.stdout.write(
-    `✓ sitemap.xml written (${staticPaths.length + projectPaths.length} URLs) for ${origin}\n`,
-  );
+  process.stdout.write(`✓ sitemap.xml written (${paths.length} URLs) for ${origin}\n`);
 }
 
 async function main(): Promise<void> {

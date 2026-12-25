@@ -39,7 +39,7 @@ export function Image({
     return (
       <div
         className={cn(
-          "flex items-center justify-center bg-raised font-mono text-xs text-faint",
+          "flex items-center justify-center bg-hue-soft text-center font-display font-semibold text-hue-deep",
           className,
         )}
         style={{ aspectRatio: `${width} / ${height}` }}

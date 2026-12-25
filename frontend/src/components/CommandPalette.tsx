@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import type { Portfolio } from "@/api/types";
 import { cn } from "@/lib/cn";
+import { useSectionTitle } from "@/lib/useSectionTitle";
 
 interface Entry {
   id: string;
@@ -24,20 +25,16 @@ interface Entry {
 export function CommandPalette({ data }: { data: Portfolio }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const titleOf = useSectionTitle(data);
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
   const entries = useMemo<Entry[]>(() => {
     const sections: Entry[] = data.section_order.map((key) => ({
       id: `section-${key}`,
-      label: t(`sections.${key}`, { defaultValue: key }),
+      label: titleOf(key),
       group: t("palette.sections"),
-      run: () => {
-        void navigate("/");
-        requestAnimationFrame(() => {
-          document.getElementById(key)?.scrollIntoView({ behavior: "smooth", block: "start" });
-        });
-      },
+      run: () => void navigate(`/#${key}`),
     }));
     const projects: Entry[] = data.projects.map((project) => ({
       id: `project-${project.slug}`,
@@ -46,7 +43,7 @@ export function CommandPalette({ data }: { data: Portfolio }) {
       run: () => void navigate(`/projects/${project.slug}`),
     }));
     return [...sections, ...projects];
-  }, [data.section_order, data.projects, navigate, t]);
+  }, [data.section_order, data.projects, navigate, t, titleOf]);
 
   const close = useCallback(() => {
     setOpen(false);
@@ -71,10 +68,10 @@ export function CommandPalette({ data }: { data: Portfolio }) {
         ref={triggerRef}
         type="button"
         onClick={() => setOpen(true)}
-        className="no-print hidden items-center gap-2 rounded-full border border-rule bg-surface px-3 py-1.5 text-xs text-muted transition-colors hover:border-brand hover:text-ink sm:inline-flex"
+        className="no-print hidden items-center gap-2 rounded-lg cursor-pointer border border-rule px-3 py-1.5 text-base text-muted transition-colors hover:text-ink sm:inline-flex"
       >
         <span>{t("palette.open")}</span>
-        <kbd className="rounded border border-rule bg-raised px-1.5 py-0.5 font-mono text-[10px]">
+        <kbd className="rounded border border-rule bg-raised px-1.5 py-0.5 font-sans text-xs">
           ⌘K
         </kbd>
       </button>
@@ -124,7 +121,7 @@ function PaletteDialog({ entries, onClose }: { entries: Entry[]; onClose: () => 
         aria-modal="true"
         aria-label={t("palette.placeholder")}
         onClick={(event) => event.stopPropagation()}
-        className="w-full max-w-lg overflow-hidden rounded-xl border border-rule bg-surface shadow-[var(--shadow-lift)]"
+        className="w-full max-w-lg overflow-hidden rounded-panel bg-surface shadow-[var(--shadow-lift)]"
       >
         <input
           // autoFocus is right here: the dialog exists only because the user
@@ -142,12 +139,12 @@ function PaletteDialog({ entries, onClose }: { entries: Entry[]; onClose: () => 
             setHighlighted(0);
           }}
           onKeyDown={onInputKeyDown}
-          className="w-full border-b border-rule bg-transparent px-4 py-3.5 text-sm text-ink placeholder:text-faint focus:outline-none"
+          className="w-full border-b border-rule bg-transparent px-4 py-3.5 text-lg text-ink placeholder:text-faint focus:outline-none"
         />
 
         <ul id="palette-results" role="listbox" className="max-h-80 overflow-y-auto py-1.5">
           {results.length === 0 ? (
-            <li className="px-4 py-6 text-center text-sm text-faint">{t("palette.empty")}</li>
+            <li className="px-4 py-6 text-center text-muted">{t("palette.empty")}</li>
           ) : (
             results.map((entry, index) => (
               <li key={entry.id} role="option" aria-selected={index === highlighted}>
@@ -156,14 +153,12 @@ function PaletteDialog({ entries, onClose }: { entries: Entry[]; onClose: () => 
                   onMouseEnter={() => setHighlighted(index)}
                   onClick={() => choose(entry)}
                   className={cn(
-                    "flex w-full items-center justify-between gap-4 px-4 py-2 text-left text-sm",
+                    "flex w-full items-center justify-between gap-4 px-4 py-2 text-left",
                     index === highlighted ? "bg-brand/10 text-ink" : "text-muted",
                   )}
                 >
                   <span>{entry.label}</span>
-                  <span className="font-mono text-[10px] tracking-wide text-faint uppercase">
-                    {entry.group}
-                  </span>
+                  <span className="text-sm text-muted">{entry.group}</span>
                 </button>
               </li>
             ))

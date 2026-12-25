@@ -73,6 +73,20 @@ class TestPersonalDetailPrivacy:
         assert returned["place_of_birth"] is None
         assert returned["marital_status"] is None
 
+    def test_work_authorisation_follows_the_same_switch(
+        self, api: APIClient, profile: Profile, site_settings: SiteSettings
+    ) -> None:
+        """The page only shows it inside the personal-details block, so sending it
+        while that block is off would publish something nobody can see on the site."""
+        profile.work_authorisation = "Needs no sponsorship"
+        profile.save()
+        assert "sponsorship" not in api.get("/api/v1/portfolio/").content.decode()
+
+        site_settings.show_personal_details = True
+        site_settings.save()
+        returned = api.get("/api/v1/portfolio/").json()["profile"]
+        assert returned["work_authorisation"] == "Needs no sponsorship"
+
     def test_personal_details_shown_when_flag_is_on(
         self, api: APIClient, profile: Profile, site_settings: SiteSettings
     ) -> None:

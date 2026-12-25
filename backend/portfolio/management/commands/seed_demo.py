@@ -26,6 +26,7 @@ from portfolio.models import (
     ExperienceHighlight,
     Interest,
     Language,
+    Post,
     Profile,
     Project,
     ProjectImage,
@@ -56,6 +57,7 @@ CONTENT_MODELS = (
     Volunteering,
     Interest,
     Talk,
+    Post,
     SocialLink,
     ContactMessage,
 )
@@ -312,6 +314,15 @@ class Command(BaseCommand):
                     "url": item.get("url", ""),
                     "slides_url": item.get("slides_url", ""),
                     "order": index,
+                },
+            )
+        for item in demo.POSTS:
+            Post.objects.update_or_create(
+                title=item["title"],
+                defaults={
+                    "summary": item["summary"],
+                    "body": item["body"],
+                    "published_on": _required_date(item["published_on"]),
                 },
             )
         for index, item in enumerate(demo.INTERESTS):

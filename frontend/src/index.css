@@ -3,15 +3,18 @@
 /*
  * Design tokens.
  *
- * `--brand` and `--accent` are overwritten at runtime from SiteSettings, so the
- * palette is admin-controlled like everything else. The rest of the scale is
- * fixed: a cool, slightly blue-biased neutral ramp that reads as deliberate
- * rather than default grey.
+ * Near-black ink with five pigments: marigold, kumkum, rani pink, peacock and leaf.
+ * `--brand` is overwritten at runtime from SiteSettings, so it stays
+ * admin-controlled. Everything else is fixed.
+ *
+ * Every theme-dependent colour is one `light-dark(day, night)` pair. The browser
+ * resolves it from `color-scheme`, so there is no second block of overrides to
+ * keep in step.
  */
 @theme {
-  --font-display: "Newsreader", ui-serif, Georgia, serif;
-  --font-sans: "Inter Tight", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: "Anek Latin Variable", system-ui, sans-serif;
+  --font-sans: "Anek Latin Variable", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --color-ink: var(--tone-ink);
   --color-muted: var(--tone-muted);
@@ -23,107 +26,179 @@
   --color-brand: var(--brand);
   --color-accent: var(--accent);
   --color-on-brand: var(--on-brand);
+
+  /* Verdicts mean the same thing in both themes. */
+  --color-good: var(--good);
+  --color-stop: var(--stop);
+
+  --color-sun: var(--sun);
+  --color-sun-ink: var(--sun-ink);
+
+  --radius-panel: 18px;
+}
+
+/*
+ * The hue of the section or card an element sits in; see [data-hue] below.
+ * `inline` matters: these must resolve on the element, not once on :root.
+ */
+@theme inline {
+  --color-hue: var(--hue);
+  --color-hue-deep: var(--hue-deep);
+  --color-hue-soft: var(--hue-soft);
 }
 
 :root {
+  color-scheme: light dark;
+
   /* The -light and -dark variants are overwritten from the API at runtime (see
-     lib/useBrandColors.ts); these are only the pre-hydration defaults. The
-     theme blocks below choose between them, which an inline style on :root
-     could not do. */
-  --brand-light: #1e4fd8;
-  --brand-dark: #83a6ff;
-  --accent-light: #0e7f7e;
-  --accent-dark: #2fd4d2;
-
+     lib/useBrandColors.ts); these are only the pre-hydration defaults. */
+  --brand-light: #a34700;
+  --brand-dark: #ffab4a;
+  --accent-light: #b3125c;
+  --accent-dark: #ff8fc0;
   --on-brand-light: #ffffff;
-  --on-brand-dark: #0b0f15;
+  --on-brand-dark: #0b090f;
 
-  --brand: var(--brand-light);
-  --accent: var(--accent-light);
-  --on-brand: var(--on-brand-light);
+  --brand: light-dark(var(--brand-light), var(--brand-dark));
+  --accent: light-dark(var(--accent-light), var(--accent-dark));
+  --on-brand: light-dark(var(--on-brand-light), var(--on-brand-dark));
 
-  --tone-canvas: #f4f6f9;
-  --tone-surface: #ffffff;
-  --tone-raised: #eaeff5;
-  --tone-ink: #10151d;
-  --tone-muted: #55616f;
-  /* Every text tone clears WCAG AA (4.5:1) against all three backgrounds —
-     --tone-surface, --tone-canvas and --tone-raised — in both themes.
-     e2e/accessibility.spec.ts fails the build if that stops being true, so do
-     not lighten these without re-checking the ratios. */
-  --tone-faint: #5b6574;
-  --tone-rule: #d9e0e9;
+  /* Every text tone clears WCAG AA (4.5:1) on surface, canvas, raised and every
+     --hue-soft, in both themes. e2e/accessibility.spec.ts fails the build if that
+     stops being true, so do not lighten these without re-checking the ratios. */
+  --tone-canvas: light-dark(#ffffff, #0b090f);
+  --tone-surface: light-dark(#ffffff, #141119);
+  --tone-raised: light-dark(#f3f0f4, #221d2a);
+  --tone-ink: light-dark(#17121d, #f7f2ee);
+  --tone-muted: light-dark(#534b5c, #beb4c4);
+  --tone-faint: light-dark(#625a6b, #a59bad);
+  --tone-rule: light-dark(#ddd6e0, #342d3d);
 
-  --shadow-card: 0 1px 2px rgb(16 21 29 / 0.05), 0 10px 30px -20px rgb(16 21 29 / 0.35);
-  --shadow-lift: 0 2px 4px rgb(16 21 29 / 0.06), 0 18px 40px -24px rgb(16 21 29 / 0.45);
+  --good: light-dark(#17663a, #76e0a0);
+  --stop: light-dark(#a3231a, #ff9d92);
 
+  --sun: #ff9a1f;
+  --sun-ink: #160c02;
+
+  --shadow-card: 0 1px 0 light-dark(#e8e2ea, #ffffff12) inset;
+  --shadow-lift: 0 24px 60px -30px light-dark(rgb(40 20 60 / 0.4), rgb(0 0 0 / 1));
+}
+
+:root[data-theme="light"] {
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --tone-canvas: #0b0f15;
-    --tone-surface: #121821;
-    --tone-raised: #1a222d;
-    --tone-ink: #e7edf5;
-    --tone-muted: #94a2b5;
-    --tone-faint: #8290a3;
-    --tone-rule: #222c39;
-
-    --brand: var(--brand-dark);
-    --accent: var(--accent-dark);
-    --on-brand: var(--on-brand-dark);
-
-    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.5), 0 10px 30px -20px rgb(0 0 0 / 0.9);
-    --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.5), 0 18px 40px -24px rgb(0 0 0 / 1);
-
-    color-scheme: dark;
-  }
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
-:root[data-theme="dark"] {
-  --tone-canvas: #0b0f15;
-  --tone-surface: #121821;
-  --tone-raised: #1a222d;
-  --tone-ink: #e7edf5;
-  --tone-muted: #94a2b5;
-  --tone-faint: #8290a3;
-  --tone-rule: #222c39;
-
-  --brand: var(--brand-dark);
-  --accent: var(--accent-dark);
-  --on-brand: var(--on-brand-dark);
-
-  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.5), 0 10px 30px -20px rgb(0 0 0 / 0.9);
-  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.5), 0 18px 40px -24px rgb(0 0 0 / 1);
-
-  color-scheme: dark;
+/*
+ * One pigment per section and project. `soft` is a ground, `deep` is readable
+ * text on that ground, `hue` is for fills and edges only.
+ */
+[data-hue="marigold"] {
+  --hue: #ff9a1f;
+  --hue-deep: light-dark(#8a4200, #ffb765);
+  --hue-soft: light-dark(#fff0dc, #2e1e10);
+}
+[data-hue="kumkum"] {
+  --hue: #ff4b33;
+  --hue-deep: light-dark(#a3231a, #ff9d8c);
+  --hue-soft: light-dark(#ffe6e1, #331615);
+}
+[data-hue="rani"] {
+  --hue: #ff2f86;
+  --hue-deep: light-dark(#a80f55, #ff94c2);
+  --hue-soft: light-dark(#ffe4ef, #331325);
+}
+[data-hue="peacock"] {
+  --hue: #10c7cb;
+  --hue-deep: light-dark(#005f66, #68dde0);
+  --hue-soft: light-dark(#d9f6f6, #0b2a2e);
+}
+[data-hue="leaf"] {
+  --hue: #5fd17a;
+  --hue-deep: light-dark(#17663a, #86e29b);
+  --hue-soft: light-dark(#def6e4, #12291a);
 }
 
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  background: var(--tone-canvas);
 }
 
 body {
   margin: 0;
-  background: var(--tone-canvas);
   color: var(--tone-ink);
   font-family: var(--font-sans);
-  font-synthesis-weight: none;
+  font-size: 1.125rem;
+  line-height: 1.5;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Headings use the wide cut of the same typeface. */
+.font-display {
+  font-stretch: 112%;
+  letter-spacing: -0.015em;
 }
 
 /* Focus is always visible — the site must be fully keyboard navigable. */
 :focus-visible {
   outline: 2px solid var(--brand);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 6px;
 }
 
 ::selection {
-  background: color-mix(in oklab, var(--brand) 25%, transparent);
+  background: color-mix(in oklab, var(--sun) 45%, transparent);
+}
+
+.btn {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid var(--tone-rule);
+  border-radius: 10px;
+  padding: 0.5rem 1.15rem;
+  background: var(--tone-surface);
+  color: var(--tone-ink);
+  font-weight: 550;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    border-color 160ms,
+    background-color 160ms;
+}
+.btn:hover:not(:disabled) {
+  border-color: var(--tone-faint);
+}
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.btn-sun {
+  border-color: transparent;
+  background: var(--sun);
+  color: var(--sun-ink);
+}
+.btn-sun:hover:not(:disabled) {
+  border-color: transparent;
+  background: color-mix(in oklab, var(--sun) 86%, white);
+}
+
+/* A row of evidence arriving. */
+@keyframes arrive {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+}
+.arrive {
+  animation: arrive 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -134,6 +209,7 @@ body {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
@@ -150,15 +226,28 @@ body {
   overscroll-behavior-x: contain;
 }
 
+/* /resume is a document: one quiet cut of the typeface. */
+.resume-plain {
+  font-size: 1rem;
+}
+.resume-plain .font-display {
+  font-stretch: 100%;
+}
+
 /* --- Print: /resume renders as a clean one-page CV ------------------------ */
 @media print {
-  :root {
+  /* The attribute too, or the dark theme would outrank this and print pale. */
+  :root,
+  :root[data-theme] {
+    color-scheme: light;
     --tone-canvas: #ffffff;
     --tone-surface: #ffffff;
     --tone-raised: #ffffff;
     --tone-ink: #000000;
     --tone-muted: #333333;
+    --tone-faint: #444444;
     --tone-rule: #cccccc;
+    --brand: #000000;
   }
 
   body {

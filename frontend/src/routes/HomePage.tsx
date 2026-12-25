@@ -7,6 +7,7 @@ import { SectionBoundary } from "@/components/SectionBoundary";
 import { SectionSkeleton } from "@/components/ui/Skeleton";
 import { mediaUrl } from "@/lib/format";
 import { useDocumentHead } from "@/lib/useDocumentHead";
+import { useSectionTitle } from "@/lib/useSectionTitle";
 import { SECTION_REGISTRY } from "@/sections";
 
 import { LoadFailure } from "./LoadFailure";
@@ -14,6 +15,7 @@ import { LoadFailure } from "./LoadFailure";
 export function HomePage() {
   const { t } = useTranslation();
   const { data, isPending, isError, error, refetch } = usePortfolio();
+  const titleOf = useSectionTitle(data);
 
   useDocumentHead({
     title: data ? `${data.profile.full_name} — ${data.profile.headline}` : t("common.loading"),
@@ -41,7 +43,7 @@ export function HomePage() {
 
   if (isPending) {
     return (
-      <div className="mx-auto max-w-6xl px-5">
+      <div className="mx-auto max-w-7xl px-5">
         <SectionSkeleton />
         <SectionSkeleton />
       </div>
@@ -53,13 +55,12 @@ export function HomePage() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-5">
+    <div className="pb-10">
       <Hero data={data} />
 
       {data.section_order.filter(isSectionKey).map((key) => {
         const SectionComponent = SECTION_REGISTRY[key];
-        const configured = data.settings.sections.find((entry) => entry.key === key);
-        const title = configured?.label ?? t(`sections.${key}`, { defaultValue: key });
+        const title = titleOf(key);
 
         return (
           <SectionBoundary key={key} name={key}>

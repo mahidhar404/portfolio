@@ -1,11 +1,18 @@
 {
-  "nav": { "menu": "Sections", "resume": "Résumé", "projects": "Projects", "home": "Home" },
+  "nav": {
+    "footer": "Footer",
+    "menu": "Sections",
+    "resume": "Résumé",
+    "projects": "Projects",
+    "home": "Home"
+  },
   "sections": {
     "about": "About",
     "experience": "Experience",
     "education": "Education",
     "skills": "Skills",
     "projects": "Projects",
+    "blog": "Blog",
     "certifications": "Certifications",
     "publications": "Publications",
     "awards": "Awards",
@@ -22,6 +29,7 @@
     "education": "How I trained",
     "skills": "What I work with",
     "projects": "What I've built",
+    "blog": "Writing",
     "certifications": "Verified",
     "publications": "Published",
     "awards": "Recognition",
@@ -57,9 +65,18 @@
     "coursework": "Coursework",
     "grade": "Grade",
     "availableOnRequest": "Contact details available on request",
-    "featured": "Featured"
+    "featured": "Featured",
+    "skip": "Skip to content",
+    "email": "Email",
+    "location": "Location",
+    "filterProjects": "Filter projects by technology"
   },
-  "theme": { "label": "Theme", "light": "Light", "dark": "Dark", "system": "System" },
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
   "palette": {
     "open": "Search",
     "placeholder": "Jump to a section or project…",
@@ -89,5 +106,37 @@
     "retry": "Try again",
     "goHome": "Back to the homepage"
   },
-  "resume": { "title": "Résumé", "print": "Print", "personalDetails": "Personal details" }
+  "resume": {
+    "title": "Résumé",
+    "print": "Print",
+    "personalDetails": "Personal details"
+  },
+  "judgement": {
+    "title": "How I thought about it",
+    "problem": "The problem",
+    "decision": "What I decided",
+    "evidence": "How I know it works",
+    "lesson": "What went wrong first"
+  },
+  "blog": {
+    "all": "All posts",
+    "minutes_one": "{{count}} minute read",
+    "minutes_other": "{{count}} minute read",
+    "emptyTitle": "The first post is on its way",
+    "emptyBody": "Posts will appear here.",
+    "notFound": "That post doesn't exist."
+  },
+  "ask": {
+    "label": "Ask about my work",
+    "placeholder": "What do you need?",
+    "submit": "Find proof",
+    "suggestions": "Try one of these",
+    "nothing": "Nothing on this page backs that up. Ask directly instead.",
+    "missing": "Not found in what was searched: {{words}}.",
+    "how": "Searched {{count}} facts in your browser. Every line is quoted from this site, none is generated."
+  },
+  "motion": {
+    "pause": "Pause motion",
+    "play": "Play motion"
+  }
 }

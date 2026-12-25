@@ -4,6 +4,7 @@ import { usePortfolio } from "@/api/hooks";
 import { ProjectCard } from "@/components/ProjectCard";
 import { SectionSkeleton } from "@/components/ui/Skeleton";
 import { useDocumentHead } from "@/lib/useDocumentHead";
+import { hueAt } from "@/sections/hues";
 
 import { LoadFailure } from "./LoadFailure";
 
@@ -20,13 +21,13 @@ export function ProjectsPage() {
   if (isError) return <LoadFailure error={error} onRetry={() => void refetch()} />;
 
   return (
-    <div className="mx-auto max-w-6xl px-5 py-14">
-      <h1 className="font-display mb-8 text-4xl font-semibold tracking-tight">
+    <div className="mx-auto max-w-7xl px-5 py-14">
+      <h1 className="font-display mb-10 text-6xl leading-none font-extrabold md:text-7xl">
         {t("sections.projects")}
       </h1>
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {data.projects.map((project, index) => (
-          <ProjectCard key={project.id} project={project} eager={index < 3} />
+          <ProjectCard key={project.id} project={project} hue={hueAt(index)} eager={index < 3} />
         ))}
       </div>
     </div>

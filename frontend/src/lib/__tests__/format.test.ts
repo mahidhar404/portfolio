@@ -78,7 +78,7 @@ describe("formatYear", () => {
 
 describe("initials", () => {
   it("takes the first letter of the first two words", () => {
-    expect(initials("Alexandra Reinhardt")).toBe("AR");
+    expect(initials("Ananya Rao")).toBe("AR");
   });
 
   it("copes with a single name", () => {

@@ -25,6 +25,7 @@ from .models import (
     ExperienceHighlight,
     Interest,
     Language,
+    Post,
     Profile,
     Project,
     ProjectImage,
@@ -188,6 +189,10 @@ class ProjectListSerializer(ReadSerializer[Project]):
             "live_url",
             "is_featured",
             "metrics",
+            "problem",
+            "decision",
+            "evidence",
+            "lesson",
             "order",
         ]
 
@@ -298,6 +303,21 @@ class TalkSerializer(ReadSerializer[Talk]):
         fields = ["id", "title", "event", "date", "url", "slides_url", "order"]
 
 
+class PostListSerializer(ReadSerializer[Post]):
+    """The blog list — no body, so the homepage payload stays small."""
+
+    reading_minutes = serializers.IntegerField(read_only=True)
+
+    class Meta:
+        model = Post
+        fields = ["id", "title", "slug", "summary", "published_on", "reading_minutes"]
+
+
+class PostDetailSerializer(PostListSerializer):
+    class Meta(PostListSerializer.Meta):
+        fields = [*PostListSerializer.Meta.fields, "body"]
+
+
 # ---------------------------------------------------------------------------
 # Singletons
 # ---------------------------------------------------------------------------
@@ -365,7 +385,13 @@ class ProfileSerializer(ReadSerializer[Profile]):
             "resume_pdf_de",
         ]
 
-    PERSONAL_DETAIL_FIELDS = ("date_of_birth", "place_of_birth", "nationality", "marital_status")
+    PERSONAL_DETAIL_FIELDS = (
+        "date_of_birth",
+        "place_of_birth",
+        "nationality",
+        "marital_status",
+        "work_authorisation",
+    )
 
     def to_representation(self, instance: Profile) -> dict[str, Any]:
         data = super().to_representation(instance)
@@ -373,7 +399,7 @@ class ProfileSerializer(ReadSerializer[Profile]):
         if site_settings is not None:
             if not site_settings.show_personal_details:
                 for field in self.PERSONAL_DETAIL_FIELDS:
-                    data[field] = None
+                    data[field] = "" if field == "work_authorisation" else None
             if not site_settings.show_photo:
                 data["photo"] = None
         return data
@@ -403,6 +429,7 @@ class PortfolioSerializer(serializers.Serializer[dict[str, Any]]):
     volunteering = VolunteeringSerializer(many=True, read_only=True)
     interests = InterestSerializer(many=True, read_only=True)
     talks = TalkSerializer(many=True, read_only=True)
+    posts = PostListSerializer(many=True, read_only=True)
     references = ReferenceSerializer(many=True, read_only=True)
     generated_at = serializers.DateTimeField(read_only=True)
 
@@ -474,6 +501,7 @@ LanguageWriteSerializer = _writable(Language, "LanguageWriteSerializer")
 ReferenceWriteSerializer = _writable(Reference, "ReferenceWriteSerializer")
 VolunteeringWriteSerializer = _writable(Volunteering, "VolunteeringWriteSerializer")
 InterestWriteSerializer = _writable(Interest, "InterestWriteSerializer")
+PostWriteSerializer = _writable(Post, "PostWriteSerializer")
 TalkWriteSerializer = _writable(Talk, "TalkWriteSerializer")
 SiteSettingsWriteSerializer = _writable(SiteSettings, "SiteSettingsWriteSerializer")
 ProfileWriteSerializer = _writable(Profile, "ProfileWriteSerializer")

@@ -283,6 +283,44 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/posts/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Base for the per-model endpoints: public read, staff-only write. */
+        get: operations["posts_list"];
+        put?: never;
+        /** @description Base for the per-model endpoints: public read, staff-only write. */
+        post: operations["posts_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/posts/{slug}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Base for the per-model endpoints: public read, staff-only write. */
+        get: operations["posts_retrieve"];
+        /** @description Base for the per-model endpoints: public read, staff-only write. */
+        put: operations["posts_update"];
+        post?: never;
+        /** @description Base for the per-model endpoints: public read, staff-only write. */
+        delete: operations["posts_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Base for the per-model endpoints: public read, staff-only write. */
+        patch: operations["posts_partial_update"];
+        trace?: never;
+    };
     "/api/v1/profile/": {
         parameters: {
             query?: never;
@@ -1148,6 +1186,21 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["Language"][];
         };
+        PaginatedPostListList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["PostList"][];
+        };
         PaginatedProjectListList: {
             /** @example 123 */
             count: number;
@@ -1370,6 +1423,20 @@ export interface components {
             level?: components["schemas"]["LevelEnum"];
             notes?: string;
         };
+        PatchedPostWriteRequest: {
+            /** @description Untick to hide this entry from the site without deleting it. */
+            is_published?: boolean;
+            /** Format: int64 */
+            order?: number;
+            title?: string;
+            slug?: string;
+            /** @description One or two lines for the blog list. */
+            summary?: string;
+            /** @description Markdown. */
+            body?: string;
+            /** Format: date */
+            published_on?: string;
+        };
         PatchedProfileWriteRequest: {
             full_name?: string;
             /** @description One line under your name, e.g. job title. */
@@ -1399,7 +1466,10 @@ export interface components {
             years_experience?: number | null;
             /** Format: binary */
             resume_pdf_en?: string | null;
-            /** Format: binary */
+            /**
+             * Format: binary
+             * @description Not shown at the moment: the site is in English only.
+             */
             resume_pdf_de?: string | null;
         };
         PatchedProjectWriteRequest: {
@@ -1427,6 +1497,14 @@ export interface components {
             is_featured?: boolean;
             /** @description Headline numbers, e.g. {"latency": "-40%"}. */
             metrics?: unknown;
+            /** @description Who has the problem, and what it costs them. */
+            problem?: string;
+            /** @description One decision you made, and the alternative you rejected. */
+            decision?: string;
+            /** @description How you know it works. Prefer a number. */
+            evidence?: string;
+            /** @description Something that failed, and what you changed. */
+            lesson?: string;
             skills?: number[];
         };
         PatchedPublicationWriteRequest: {
@@ -1465,6 +1543,12 @@ export interface components {
             og_image?: string | null;
             primary_color?: string;
             accent_color?: string;
+            /**
+             * @description Not used at the moment: the site is in English only.
+             *
+             *     * `en` - English
+             *     * `de` - Deutsch
+             */
             default_locale?: components["schemas"]["DefaultLocaleEnum"];
             /** @description Plausible domain or GA4 measurement id. */
             analytics_id?: string;
@@ -1556,9 +1640,62 @@ export interface components {
             readonly volunteering: components["schemas"]["Volunteering"][];
             readonly interests: components["schemas"]["Interest"][];
             readonly talks: components["schemas"]["Talk"][];
+            readonly posts: components["schemas"]["PostList"][];
             readonly references: components["schemas"]["Reference"][];
             /** Format: date-time */
             readonly generated_at: string;
+        };
+        /** @description The blog list — no body, so the homepage payload stays small. */
+        PostDetail: {
+            readonly id: number;
+            title: string;
+            slug: string;
+            /** @description One or two lines for the blog list. */
+            summary: string;
+            /** Format: date */
+            published_on: string;
+            readonly reading_minutes: number;
+            /** @description Markdown. */
+            body: string;
+        };
+        /** @description The blog list — no body, so the homepage payload stays small. */
+        PostList: {
+            readonly id: number;
+            title: string;
+            slug: string;
+            /** @description One or two lines for the blog list. */
+            summary: string;
+            /** Format: date */
+            published_on: string;
+            readonly reading_minutes: number;
+        };
+        PostWrite: {
+            /** @description Untick to hide this entry from the site without deleting it. */
+            is_published?: boolean;
+            /** Format: int64 */
+            order?: number;
+            title: string;
+            slug?: string;
+            /** @description One or two lines for the blog list. */
+            summary: string;
+            /** @description Markdown. */
+            body: string;
+            /** Format: date */
+            published_on?: string;
+        };
+        PostWriteRequest: {
+            /** @description Untick to hide this entry from the site without deleting it. */
+            is_published?: boolean;
+            /** Format: int64 */
+            order?: number;
+            title: string;
+            slug?: string;
+            /** @description One or two lines for the blog list. */
+            summary: string;
+            /** @description Markdown. */
+            body: string;
+            /** Format: date */
+            published_on?: string;
         };
         /**
          * @description Personal details are stripped unless SiteSettings.show_personal_details is on.
@@ -1594,7 +1731,10 @@ export interface components {
             years_experience: number | null;
             /** Format: uri */
             resume_pdf_en: string | null;
-            /** Format: uri */
+            /**
+             * Format: uri
+             * @description Not shown at the moment: the site is in English only.
+             */
             resume_pdf_de: string | null;
         };
         ProfileWrite: {
@@ -1626,7 +1766,10 @@ export interface components {
             years_experience?: number | null;
             /** Format: uri */
             resume_pdf_en?: string | null;
-            /** Format: uri */
+            /**
+             * Format: uri
+             * @description Not shown at the moment: the site is in English only.
+             */
             resume_pdf_de?: string | null;
         };
         ProfileWriteRequest: {
@@ -1658,7 +1801,10 @@ export interface components {
             years_experience?: number | null;
             /** Format: binary */
             resume_pdf_en?: string | null;
-            /** Format: binary */
+            /**
+             * Format: binary
+             * @description Not shown at the moment: the site is in English only.
+             */
             resume_pdf_de?: string | null;
         };
         /** @description The full case-study shape used on /projects/{slug}. */
@@ -1682,6 +1828,14 @@ export interface components {
             readonly metrics: {
                 [key: string]: string;
             };
+            /** @description Who has the problem, and what it costs them. */
+            problem: string;
+            /** @description One decision you made, and the alternative you rejected. */
+            decision: string;
+            /** @description How you know it works. Prefer a number. */
+            evidence: string;
+            /** @description Something that failed, and what you changed. */
+            lesson: string;
             /** Format: int64 */
             order: number;
             /** @description Markdown. */
@@ -1729,6 +1883,14 @@ export interface components {
             readonly metrics: {
                 [key: string]: string;
             };
+            /** @description Who has the problem, and what it costs them. */
+            problem: string;
+            /** @description One decision you made, and the alternative you rejected. */
+            decision: string;
+            /** @description How you know it works. Prefer a number. */
+            evidence: string;
+            /** @description Something that failed, and what you changed. */
+            lesson: string;
             /** Format: int64 */
             order: number;
         };
@@ -1757,6 +1919,14 @@ export interface components {
             is_featured?: boolean;
             /** @description Headline numbers, e.g. {"latency": "-40%"}. */
             metrics?: unknown;
+            /** @description Who has the problem, and what it costs them. */
+            problem?: string;
+            /** @description One decision you made, and the alternative you rejected. */
+            decision?: string;
+            /** @description How you know it works. Prefer a number. */
+            evidence?: string;
+            /** @description Something that failed, and what you changed. */
+            lesson?: string;
             skills?: number[];
         };
         ProjectWriteRequest: {
@@ -1784,6 +1954,14 @@ export interface components {
             is_featured?: boolean;
             /** @description Headline numbers, e.g. {"latency": "-40%"}. */
             metrics?: unknown;
+            /** @description Who has the problem, and what it costs them. */
+            problem?: string;
+            /** @description One decision you made, and the alternative you rejected. */
+            decision?: string;
+            /** @description How you know it works. Prefer a number. */
+            evidence?: string;
+            /** @description Something that failed, and what you changed. */
+            lesson?: string;
             skills?: number[];
         };
         /**
@@ -1910,6 +2088,12 @@ export interface components {
             og_image: string | null;
             primary_color: string;
             accent_color: string;
+            /**
+             * @description Not used at the moment: the site is in English only.
+             *
+             *     * `en` - English
+             *     * `de` - Deutsch
+             */
             default_locale: components["schemas"]["DefaultLocaleEnum"];
             /** @description Plausible domain or GA4 measurement id. */
             analytics_id: string;
@@ -1928,6 +2112,12 @@ export interface components {
             og_image?: string | null;
             primary_color?: string;
             accent_color?: string;
+            /**
+             * @description Not used at the moment: the site is in English only.
+             *
+             *     * `en` - English
+             *     * `de` - Deutsch
+             */
             default_locale?: components["schemas"]["DefaultLocaleEnum"];
             /** @description Plausible domain or GA4 measurement id. */
             analytics_id?: string;
@@ -1947,6 +2137,12 @@ export interface components {
             og_image?: string | null;
             primary_color?: string;
             accent_color?: string;
+            /**
+             * @description Not used at the moment: the site is in English only.
+             *
+             *     * `en` - English
+             *     * `de` - Deutsch
+             */
             default_locale?: components["schemas"]["DefaultLocaleEnum"];
             /** @description Plausible domain or GA4 measurement id. */
             analytics_id?: string;
@@ -3191,6 +3387,152 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    posts_list: {
+        parameters: {
+            query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedPostListList"];
+                };
+            };
+        };
+    };
+    posts_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PostWriteRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PostWriteRequest"];
+                "multipart/form-data": components["schemas"]["PostWriteRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PostWrite"];
+                };
+            };
+        };
+    };
+    posts_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PostDetail"];
+                };
+            };
+        };
+    };
+    posts_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PostWriteRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PostWriteRequest"];
+                "multipart/form-data": components["schemas"]["PostWriteRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PostWrite"];
+                };
+            };
+        };
+    };
+    posts_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    posts_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedPostWriteRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedPostWriteRequest"];
+                "multipart/form-data": components["schemas"]["PatchedPostWriteRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PostWrite"];
+                };
             };
         };
     };

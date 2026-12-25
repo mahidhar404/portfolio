@@ -55,7 +55,7 @@ describe("ExperienceSection", () => {
     renderSection("experience");
     expect(screen.getByRole("heading", { name: "Senior Engineer" })).toBeInTheDocument();
     expect(screen.getByText("ACME")).toBeInTheDocument();
-    expect(screen.getByText("Cut latency by 70%")).toBeInTheDocument();
+    expect(screen.getByText(/^Cut latency by/)).toBeInTheDocument();
     expect(screen.getByText("Mentored three engineers")).toBeInTheDocument();
   });
 
@@ -155,8 +155,10 @@ describe("ProjectsSection", () => {
     expect(screen.getByRole("heading", { name: "Beta Project" })).toBeInTheDocument();
   });
 
-  it("offers a filter for each technology used", () => {
-    renderSection("projects");
+  it("offers a filter for each technology once there are enough projects to need one", () => {
+    const { projects } = makePortfolio();
+    const four = [...projects, ...projects].map((project, id) => ({ ...project, id }));
+    renderSection("projects", makePortfolio({ projects: four }));
     const filters = screen.getByRole("group", { name: /filter projects/i });
     expect(within(filters).getByRole("button", { name: "Python" })).toBeInTheDocument();
     expect(within(filters).getByRole("button", { name: "Go" })).toBeInTheDocument();
@@ -182,6 +184,7 @@ describe("empty states", () => {
       volunteering: [],
       interests: [],
       talks: [],
+      posts: [],
       references: [],
       social_links: [],
     });

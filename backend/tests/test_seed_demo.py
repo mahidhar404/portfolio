@@ -45,7 +45,7 @@ class TestSeed:
         assert Talk.objects.count() == 3
         assert Interest.objects.count() == 5
         assert SocialLink.objects.count() == 4
-        assert Profile.load().full_name == "Alexandra Reinhardt"
+        assert Profile.load().full_name == "Ananya Rao"
 
     def test_every_role_has_highlights(self) -> None:
         seed()
@@ -87,4 +87,4 @@ class TestImageGeneration:
         call_command("seed_demo", stdout=StringIO())
         assert Profile.load().photo
         assert Project.objects.exclude(cover_image="").count() == 6
-        assert all(p.images.count() == 2 for p in Project.objects.all())
+        assert all(p.images.count() == 2 for p in Project.objects.exclude(cover_image=""))

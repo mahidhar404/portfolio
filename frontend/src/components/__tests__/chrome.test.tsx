@@ -10,10 +10,10 @@ import { makePortfolio } from "@/test/fixtures";
 import { renderWithProviders } from "@/test/render";
 
 describe("ThemeToggle", () => {
-  it("defaults to following the system", () => {
+  it("starts dark, the way the page is meant to be met", () => {
     renderWithProviders(<ThemeToggle />);
-    expect(screen.getByRole("radio", { name: /system/i })).toBeChecked();
-    expect(document.documentElement.hasAttribute("data-theme")).toBe(false);
+    expect(screen.getByRole("radio", { name: /dark/i })).toBeChecked();
+    expect(document.documentElement.getAttribute("data-theme")).toBe("dark");
   });
 
   it("stamps the root element when an explicit theme is chosen", async () => {
@@ -32,13 +32,13 @@ describe("ThemeToggle", () => {
     expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe("light");
   });
 
-  it("clears the stored choice when handed back to the system", async () => {
+  it("remembers being handed to the system, and stops overriding it", async () => {
     const user = userEvent.setup();
     renderWithProviders(<ThemeToggle />);
 
     await user.click(screen.getByRole("radio", { name: /dark/i }));
     await user.click(screen.getByRole("radio", { name: /system/i }));
-    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBeNull();
+    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe("system");
     expect(document.documentElement.hasAttribute("data-theme")).toBe(false);
   });
 });
@@ -109,6 +109,16 @@ describe("Header", () => {
     const nav = screen.getAllByRole("navigation")[0];
     expect(nav).toBeDefined();
     expect(screen.getAllByRole("link", { name: "Experience" }).length).toBeGreaterThan(0);
+  });
+
+  it("uses the label set in the admin, and always offers contact", () => {
+    const data = makePortfolio({
+      section_order: ["about", "experience", "contact"],
+      settings: { sections: [{ key: "experience", enabled: true, label: "Work" }] },
+    });
+    renderWithProviders(<Header data={data} />);
+    expect(screen.getByRole("link", { name: "Work" })).toHaveAttribute("href", "/#experience");
+    expect(screen.getByRole("link", { name: "Contact" })).toHaveAttribute("href", "/#contact");
   });
 
   it("shows the site title from the database", () => {

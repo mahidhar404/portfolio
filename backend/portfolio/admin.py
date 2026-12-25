@@ -24,6 +24,7 @@ from .models import (
     ExperienceHighlight,
     Interest,
     Language,
+    Post,
     Profile,
     Project,
     ProjectImage,
@@ -189,6 +190,7 @@ class ProjectAdmin(SortableAdminMixin, SortableAdminBase, admin.ModelAdmin[Proje
     fieldsets = (
         ("Headline", {"fields": ("title", "slug", "summary", "is_featured")}),
         ("Story", {"fields": ("description", "case_study", "role", "metrics")}),
+        ("Judgement", {"fields": ("problem", "decision", "evidence", "lesson")}),
         ("Links", {"fields": ("repo_url", "live_url")}),
         ("Media", {"fields": ("cover_image", "cover_preview")}),
         ("When", {"fields": ("start_date", "end_date")}),
@@ -302,6 +304,16 @@ class TalkAdmin(SortableAdminMixin, admin.ModelAdmin[Talk]):
     list_filter = ("is_published",)
     list_editable = ("is_published",)
     search_fields = ("title", "event")
+
+
+@admin.register(Post)
+class PostAdmin(admin.ModelAdmin[Post]):
+    list_display = ("title", "published_on", "is_published")
+    list_filter = ("is_published",)
+    list_editable = ("is_published",)
+    search_fields = ("title", "summary", "body")
+    prepopulated_fields = {"slug": ("title",)}  # noqa: RUF012
+    fields = ("title", "slug", "summary", "body", "published_on", "is_published")
 
 
 @admin.register(Interest)

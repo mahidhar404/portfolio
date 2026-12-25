@@ -16,14 +16,14 @@ export function AwardsSection({ data, id, title, eyebrow }: SectionProps) {
         {data.awards.map((award) => (
           <Card key={award.id} className="print-break-inside-avoid space-y-1.5">
             <div className="flex items-baseline justify-between gap-3">
-              <h3 className="font-display text-lg leading-snug font-semibold">{award.title}</h3>
-              <span className="tabular shrink-0 font-mono text-xs text-faint">
+              <h3 className="font-display text-xl leading-snug font-semibold">{award.title}</h3>
+              <span className="tabular shrink-0 text-[0.95rem] text-muted">
                 {formatMonthYear(award.date, i18n.language)}
               </span>
             </div>
-            {award.issuer ? <p className="text-sm text-muted">{award.issuer}</p> : null}
+            {award.issuer ? <p className="text-[0.98rem] text-muted">{award.issuer}</p> : null}
             {award.description ? (
-              <p className="text-sm leading-relaxed text-muted">{award.description}</p>
+              <p className="text-[0.98rem] leading-relaxed text-muted">{award.description}</p>
             ) : null}
           </Card>
         ))}

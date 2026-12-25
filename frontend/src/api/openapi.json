@@ -1917,6 +1917,293 @@
                 }
             }
         },
+        "/api/v1/posts/": {
+            "get": {
+                "operationId": "posts_list",
+                "description": "Base for the per-model endpoints: public read, staff-only write.",
+                "parameters": [
+                    {
+                        "name": "ordering",
+                        "required": false,
+                        "in": "query",
+                        "description": "Which field to use when ordering the results.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "required": false,
+                        "in": "query",
+                        "description": "A page number within the paginated result set.",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "search",
+                        "required": false,
+                        "in": "query",
+                        "description": "A search term.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "tags": [
+                    "posts"
+                ],
+                "security": [
+                    {
+                        "tokenAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PaginatedPostListList"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "operationId": "posts_create",
+                "description": "Base for the per-model endpoints: public read, staff-only write.",
+                "tags": [
+                    "posts"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PostWriteRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PostWriteRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PostWriteRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "tokenAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PostWrite"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/posts/{slug}/": {
+            "get": {
+                "operationId": "posts_retrieve",
+                "description": "Base for the per-model endpoints: public read, staff-only write.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "slug",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "posts"
+                ],
+                "security": [
+                    {
+                        "tokenAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PostDetail"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "put": {
+                "operationId": "posts_update",
+                "description": "Base for the per-model endpoints: public read, staff-only write.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "slug",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "posts"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PostWriteRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PostWriteRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PostWriteRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "tokenAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PostWrite"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "posts_partial_update",
+                "description": "Base for the per-model endpoints: public read, staff-only write.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "slug",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "posts"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedPostWriteRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedPostWriteRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedPostWriteRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "tokenAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PostWrite"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "posts_destroy",
+                "description": "Base for the per-model endpoints: public read, staff-only write.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "slug",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "posts"
+                ],
+                "security": [
+                    {
+                        "tokenAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
         "/api/v1/profile/": {
             "get": {
                 "operationId": "profile_retrieve",
@@ -5853,6 +6140,37 @@
                     }
                 }
             },
+            "PaginatedPostListList": {
+                "type": "object",
+                "required": [
+                    "count",
+                    "results"
+                ],
+                "properties": {
+                    "count": {
+                        "type": "integer",
+                        "example": 123
+                    },
+                    "next": {
+                        "type": "string",
+                        "nullable": true,
+                        "format": "uri",
+                        "example": "http://api.example.org/accounts/?page=4"
+                    },
+                    "previous": {
+                        "type": "string",
+                        "nullable": true,
+                        "format": "uri",
+                        "example": "http://api.example.org/accounts/?page=2"
+                    },
+                    "results": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/PostList"
+                        }
+                    }
+                }
+            },
             "PaginatedProjectListList": {
                 "type": "object",
                 "required": [
@@ -6407,6 +6725,54 @@
                     }
                 }
             },
+            "PatchedPostWriteRequest": {
+                "type": "object",
+                "properties": {
+                    "is_published": {
+                        "type": "boolean",
+                        "description": "Untick to hide this entry from the site without deleting it."
+                    },
+                    "order": {
+                        "type": "integer",
+                        "maximum": 9223372036854775807,
+                        "minimum": 0,
+                        "format": "int64"
+                    },
+                    "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                    },
+                    "slug": {
+                        "oneOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 220,
+                                "pattern": "^[-a-zA-Z0-9_]+$"
+                            },
+                            {
+                                "type": "string",
+                                "maxLength": 0
+                            }
+                        ]
+                    },
+                    "summary": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "One or two lines for the blog list.",
+                        "maxLength": 300
+                    },
+                    "body": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Markdown."
+                    },
+                    "published_on": {
+                        "type": "string",
+                        "format": "date"
+                    }
+                }
+            },
             "PatchedProfileWriteRequest": {
                 "type": "object",
                 "properties": {
@@ -6507,7 +6873,8 @@
                     "resume_pdf_de": {
                         "type": "string",
                         "format": "binary",
-                        "nullable": true
+                        "nullable": true,
+                        "description": "Not shown at the moment: the site is in English only."
                     }
                 }
             },
@@ -6606,6 +6973,22 @@
                     },
                     "metrics": {
                         "description": "Headline numbers, e.g. {\"latency\": \"-40%\"}."
+                    },
+                    "problem": {
+                        "type": "string",
+                        "description": "Who has the problem, and what it costs them."
+                    },
+                    "decision": {
+                        "type": "string",
+                        "description": "One decision you made, and the alternative you rejected."
+                    },
+                    "evidence": {
+                        "type": "string",
+                        "description": "How you know it works. Prefer a number."
+                    },
+                    "lesson": {
+                        "type": "string",
+                        "description": "Something that failed, and what you changed."
                     },
                     "skills": {
                         "type": "array",
@@ -6750,7 +7133,12 @@
                         "maxLength": 9
                     },
                     "default_locale": {
-                        "$ref": "#/components/schemas/DefaultLocaleEnum"
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/DefaultLocaleEnum"
+                            }
+                        ],
+                        "description": "Not used at the moment: the site is in English only.\n\n* `en` - English\n* `de` - Deutsch"
                     },
                     "analytics_id": {
                         "type": "string",
@@ -7080,6 +7468,13 @@
                         },
                         "readOnly": true
                     },
+                    "posts": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/PostList"
+                        },
+                        "readOnly": true
+                    },
                     "references": {
                         "type": "array",
                         "items": {
@@ -7101,6 +7496,7 @@
                     "generated_at",
                     "interests",
                     "languages",
+                    "posts",
                     "profile",
                     "projects",
                     "publications",
@@ -7111,6 +7507,210 @@
                     "social_links",
                     "talks",
                     "volunteering"
+                ]
+            },
+            "PostDetail": {
+                "type": "object",
+                "description": "The blog list — no body, so the homepage payload stays small.",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "title": {
+                        "type": "string",
+                        "maxLength": 200
+                    },
+                    "slug": {
+                        "oneOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 220,
+                                "pattern": "^[-a-zA-Z0-9_]+$"
+                            },
+                            {
+                                "type": "string",
+                                "maxLength": 0
+                            }
+                        ]
+                    },
+                    "summary": {
+                        "type": "string",
+                        "description": "One or two lines for the blog list.",
+                        "maxLength": 300
+                    },
+                    "published_on": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "reading_minutes": {
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "body": {
+                        "type": "string",
+                        "description": "Markdown."
+                    }
+                },
+                "required": [
+                    "body",
+                    "id",
+                    "published_on",
+                    "reading_minutes",
+                    "slug",
+                    "summary",
+                    "title"
+                ]
+            },
+            "PostList": {
+                "type": "object",
+                "description": "The blog list — no body, so the homepage payload stays small.",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "title": {
+                        "type": "string",
+                        "maxLength": 200
+                    },
+                    "slug": {
+                        "oneOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 220,
+                                "pattern": "^[-a-zA-Z0-9_]+$"
+                            },
+                            {
+                                "type": "string",
+                                "maxLength": 0
+                            }
+                        ]
+                    },
+                    "summary": {
+                        "type": "string",
+                        "description": "One or two lines for the blog list.",
+                        "maxLength": 300
+                    },
+                    "published_on": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "reading_minutes": {
+                        "type": "integer",
+                        "readOnly": true
+                    }
+                },
+                "required": [
+                    "id",
+                    "published_on",
+                    "reading_minutes",
+                    "slug",
+                    "summary",
+                    "title"
+                ]
+            },
+            "PostWrite": {
+                "type": "object",
+                "properties": {
+                    "is_published": {
+                        "type": "boolean",
+                        "description": "Untick to hide this entry from the site without deleting it."
+                    },
+                    "order": {
+                        "type": "integer",
+                        "maximum": 9223372036854775807,
+                        "minimum": 0,
+                        "format": "int64"
+                    },
+                    "title": {
+                        "type": "string",
+                        "maxLength": 200
+                    },
+                    "slug": {
+                        "oneOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 220,
+                                "pattern": "^[-a-zA-Z0-9_]+$"
+                            },
+                            {
+                                "type": "string",
+                                "maxLength": 0
+                            }
+                        ]
+                    },
+                    "summary": {
+                        "type": "string",
+                        "description": "One or two lines for the blog list.",
+                        "maxLength": 300
+                    },
+                    "body": {
+                        "type": "string",
+                        "description": "Markdown."
+                    },
+                    "published_on": {
+                        "type": "string",
+                        "format": "date"
+                    }
+                },
+                "required": [
+                    "body",
+                    "summary",
+                    "title"
+                ]
+            },
+            "PostWriteRequest": {
+                "type": "object",
+                "properties": {
+                    "is_published": {
+                        "type": "boolean",
+                        "description": "Untick to hide this entry from the site without deleting it."
+                    },
+                    "order": {
+                        "type": "integer",
+                        "maximum": 9223372036854775807,
+                        "minimum": 0,
+                        "format": "int64"
+                    },
+                    "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                    },
+                    "slug": {
+                        "oneOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 220,
+                                "pattern": "^[-a-zA-Z0-9_]+$"
+                            },
+                            {
+                                "type": "string",
+                                "maxLength": 0
+                            }
+                        ]
+                    },
+                    "summary": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "One or two lines for the blog list.",
+                        "maxLength": 300
+                    },
+                    "body": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Markdown."
+                    },
+                    "published_on": {
+                        "type": "string",
+                        "format": "date"
+                    }
+                },
+                "required": [
+                    "body",
+                    "summary",
+                    "title"
                 ]
             },
             "Profile": {
@@ -7213,7 +7813,8 @@
                     "resume_pdf_de": {
                         "type": "string",
                         "format": "uri",
-                        "nullable": true
+                        "nullable": true,
+                        "description": "Not shown at the moment: the site is in English only."
                     }
                 },
                 "required": [
@@ -7338,7 +7939,8 @@
                     "resume_pdf_de": {
                         "type": "string",
                         "format": "uri",
-                        "nullable": true
+                        "nullable": true,
+                        "description": "Not shown at the moment: the site is in English only."
                     }
                 }
             },
@@ -7442,7 +8044,8 @@
                     "resume_pdf_de": {
                         "type": "string",
                         "format": "binary",
-                        "nullable": true
+                        "nullable": true,
+                        "description": "Not shown at the moment: the site is in English only."
                     }
                 }
             },
@@ -7538,6 +8141,22 @@
                         },
                         "readOnly": true
                     },
+                    "problem": {
+                        "type": "string",
+                        "description": "Who has the problem, and what it costs them."
+                    },
+                    "decision": {
+                        "type": "string",
+                        "description": "One decision you made, and the alternative you rejected."
+                    },
+                    "evidence": {
+                        "type": "string",
+                        "description": "How you know it works. Prefer a number."
+                    },
+                    "lesson": {
+                        "type": "string",
+                        "description": "Something that failed, and what you changed."
+                    },
                     "order": {
                         "type": "integer",
                         "maximum": 9223372036854775807,
@@ -7563,14 +8182,18 @@
                 "required": [
                     "case_study",
                     "cover_image",
+                    "decision",
                     "description",
                     "end_date",
+                    "evidence",
                     "id",
                     "images",
                     "is_featured",
+                    "lesson",
                     "live_url",
                     "metrics",
                     "order",
+                    "problem",
                     "repo_url",
                     "role",
                     "skills",
@@ -7702,6 +8325,22 @@
                         },
                         "readOnly": true
                     },
+                    "problem": {
+                        "type": "string",
+                        "description": "Who has the problem, and what it costs them."
+                    },
+                    "decision": {
+                        "type": "string",
+                        "description": "One decision you made, and the alternative you rejected."
+                    },
+                    "evidence": {
+                        "type": "string",
+                        "description": "How you know it works. Prefer a number."
+                    },
+                    "lesson": {
+                        "type": "string",
+                        "description": "Something that failed, and what you changed."
+                    },
                     "order": {
                         "type": "integer",
                         "maximum": 9223372036854775807,
@@ -7711,12 +8350,16 @@
                 },
                 "required": [
                     "cover_image",
+                    "decision",
                     "end_date",
+                    "evidence",
                     "id",
                     "is_featured",
+                    "lesson",
                     "live_url",
                     "metrics",
                     "order",
+                    "problem",
                     "repo_url",
                     "role",
                     "skills",
@@ -7819,6 +8462,22 @@
                     },
                     "metrics": {
                         "description": "Headline numbers, e.g. {\"latency\": \"-40%\"}."
+                    },
+                    "problem": {
+                        "type": "string",
+                        "description": "Who has the problem, and what it costs them."
+                    },
+                    "decision": {
+                        "type": "string",
+                        "description": "One decision you made, and the alternative you rejected."
+                    },
+                    "evidence": {
+                        "type": "string",
+                        "description": "How you know it works. Prefer a number."
+                    },
+                    "lesson": {
+                        "type": "string",
+                        "description": "Something that failed, and what you changed."
                     },
                     "skills": {
                         "type": "array",
@@ -7927,6 +8586,22 @@
                     },
                     "metrics": {
                         "description": "Headline numbers, e.g. {\"latency\": \"-40%\"}."
+                    },
+                    "problem": {
+                        "type": "string",
+                        "description": "Who has the problem, and what it costs them."
+                    },
+                    "decision": {
+                        "type": "string",
+                        "description": "One decision you made, and the alternative you rejected."
+                    },
+                    "evidence": {
+                        "type": "string",
+                        "description": "How you know it works. Prefer a number."
+                    },
+                    "lesson": {
+                        "type": "string",
+                        "description": "Something that failed, and what you changed."
                     },
                     "skills": {
                         "type": "array",
@@ -8328,7 +9003,12 @@
                         "maxLength": 9
                     },
                     "default_locale": {
-                        "$ref": "#/components/schemas/DefaultLocaleEnum"
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/DefaultLocaleEnum"
+                            }
+                        ],
+                        "description": "Not used at the moment: the site is in English only.\n\n* `en` - English\n* `de` - Deutsch"
                     },
                     "analytics_id": {
                         "type": "string",
@@ -8397,7 +9077,12 @@
                         "maxLength": 9
                     },
                     "default_locale": {
-                        "$ref": "#/components/schemas/DefaultLocaleEnum"
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/DefaultLocaleEnum"
+                            }
+                        ],
+                        "description": "Not used at the moment: the site is in English only.\n\n* `en` - English\n* `de` - Deutsch"
                     },
                     "analytics_id": {
                         "type": "string",
@@ -8451,7 +9136,12 @@
                         "maxLength": 9
                     },
                     "default_locale": {
-                        "$ref": "#/components/schemas/DefaultLocaleEnum"
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/DefaultLocaleEnum"
+                            }
+                        ],
+                        "description": "Not used at the moment: the site is in English only.\n\n* `en` - English\n* `de` - Deutsch"
                     },
                     "analytics_id": {
                         "type": "string",

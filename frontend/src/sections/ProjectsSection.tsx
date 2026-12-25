@@ -1,4 +1,3 @@
-import { AnimatePresence, motion } from "framer-motion";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -6,6 +5,7 @@ import { ProjectCard } from "@/components/ProjectCard";
 import { Section } from "@/components/ui/Section";
 import { cn } from "@/lib/cn";
 
+import { hueAt } from "./hues";
 import type { SectionProps } from "./types";
 
 export function ProjectsSection({ data, id, title, eyebrow }: SectionProps) {
@@ -39,11 +39,11 @@ export function ProjectsSection({ data, id, title, eyebrow }: SectionProps) {
 
   return (
     <Section id={id} title={title} eyebrow={eyebrow}>
-      {tags.length > 1 ? (
+      {data.projects.length > 3 && tags.length > 1 ? (
         <div
           className="no-print mb-6 flex flex-wrap gap-2"
           role="group"
-          aria-label="Filter projects by technology"
+          aria-label={t("common.filterProjects")}
         >
           <FilterButton active={activeTag === null} onClick={() => setActiveTag(null)}>
             {t("common.all")}
@@ -60,13 +60,16 @@ export function ProjectsSection({ data, id, title, eyebrow }: SectionProps) {
         </div>
       ) : null}
 
-      <motion.div layout className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        <AnimatePresence mode="popLayout">
-          {visible.map((project, index) => (
-            <ProjectCard key={project.id} project={project} eager={index < 3} />
-          ))}
-        </AnimatePresence>
-      </motion.div>
+      <div className="grid gap-5 sm:grid-cols-2">
+        {visible.map((project, index) => (
+          <ProjectCard
+            key={project.id}
+            project={project}
+            hue={hueAt(index)}
+            wide={index === 0 && visible.length % 2 === 1}
+          />
+        ))}
+      </div>
 
       {visible.length === 0 ? (
         <p className="py-8 text-center text-muted">{t("palette.empty")}</p>
@@ -90,10 +93,10 @@ function FilterButton({
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        "rounded-full border px-3 py-1 font-mono text-[11px] tracking-wide transition-colors",
+        "cursor-pointer rounded-full border px-3.5 py-1 text-base transition-colors",
         active
-          ? "border-brand bg-brand text-on-brand"
-          : "border-rule bg-surface text-muted hover:border-brand hover:text-ink",
+          ? "border-brand bg-surface text-ink"
+          : "border-rule bg-surface/80 text-muted hover:text-ink",
       )}
     >
       {children}

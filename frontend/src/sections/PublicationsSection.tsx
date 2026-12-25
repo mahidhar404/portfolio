@@ -11,23 +11,25 @@ export function PublicationsSection({ data, id, title, eyebrow }: SectionProps) 
 
   return (
     <Section id={id} title={title} eyebrow={eyebrow}>
-      <ol className="space-y-6">
+      <ol className="space-y-4">
         {data.publications.map((paper) => (
           <li
             key={paper.id}
-            className="print-break-inside-avoid border-l-2 border-rule pl-5 hover:border-brand"
+            className="print-break-inside-avoid rounded-panel bg-surface/90 p-5 border border-rule sm:p-6"
           >
-            <h3 className="font-display text-lg leading-snug font-semibold">{paper.title}</h3>
-            {paper.authors ? <p className="mt-1 text-sm text-muted">{paper.authors}</p> : null}
-            <p className="tabular mt-1 font-mono text-xs text-faint">
+            <h3 className="font-display text-xl leading-snug font-semibold">{paper.title}</h3>
+            {paper.authors ? (
+              <p className="mt-1 text-[0.98rem] text-muted">{paper.authors}</p>
+            ) : null}
+            <p className="tabular mt-1 text-[0.95rem] text-muted">
               {[paper.venue, formatYear(paper.date)].filter(Boolean).join(" · ")}
             </p>
             {paper.abstract ? (
-              <p className="mt-2 max-w-[70ch] text-sm leading-relaxed text-muted">
+              <p className="mt-2 max-w-[70ch] text-[0.98rem] leading-relaxed text-muted">
                 {paper.abstract}
               </p>
             ) : null}
-            <div className="mt-2 flex flex-wrap gap-4 text-sm">
+            <div className="mt-2 flex flex-wrap gap-4 text-[0.98rem]">
               {paper.url ? (
                 <a
                   href={paper.url}
@@ -39,7 +41,7 @@ export function PublicationsSection({ data, id, title, eyebrow }: SectionProps) 
                 </a>
               ) : null}
               {paper.doi ? (
-                <span className="font-mono text-xs text-faint">DOI: {paper.doi}</span>
+                <span className="text-[0.95rem] text-muted">DOI: {paper.doi}</span>
               ) : null}
             </div>
           </li>

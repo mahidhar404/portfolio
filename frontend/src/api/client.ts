@@ -76,6 +76,8 @@ export async function postJson<T>(
 ): Promise<T> {
   return fetchApi<T>(path, parse, {
     method: "POST",
+    // Long enough for a sleeping free-tier backend to wake: a lost message is worse.
+    timeoutMs: 60_000,
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
   });

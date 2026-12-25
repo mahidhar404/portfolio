@@ -183,6 +183,10 @@ RESUME_SCHEMA: dict[str, Any] = {
                     "live_url": OPTIONAL_TEXT,
                     "is_featured": {"type": "boolean"},
                     "metrics": {"type": "object"},
+                    "problem": OPTIONAL_TEXT,
+                    "decision": OPTIONAL_TEXT,
+                    "evidence": OPTIONAL_TEXT,
+                    "lesson": OPTIONAL_TEXT,
                     "skills": {"type": "array", "items": TEXT},
                 },
             },
@@ -259,6 +263,19 @@ RESUME_SCHEMA: dict[str, Any] = {
                 "properties": {
                     "title": TEXT, "event": OPTIONAL_TEXT, "date": DATE,
                     "url": OPTIONAL_TEXT, "slides_url": OPTIONAL_TEXT,
+                },
+            },
+        },
+        "posts": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["title", "summary", "body", "published_on"],
+                "additionalProperties": False,
+                "properties": {
+                    "title": TEXT, "summary": TEXT, "body": TEXT,
+                    "published_on": {**DATE, "type": "string"},
+                    "is_published": {"type": "boolean"},
                 },
             },
         },

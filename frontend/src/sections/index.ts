@@ -12,6 +12,7 @@ import type { SectionKey } from "@/api/types";
 
 import { AboutSection } from "./AboutSection";
 import { AwardsSection } from "./AwardsSection";
+import { BlogSection } from "./BlogSection";
 import { CertificationsSection } from "./CertificationsSection";
 import { ContactSection } from "./ContactSection";
 import { EducationSection } from "./EducationSection";
@@ -32,6 +33,7 @@ export const SECTION_REGISTRY: Record<SectionKey, ComponentType<SectionProps>> =
   education: EducationSection,
   skills: SkillsSection,
   projects: ProjectsSection,
+  blog: BlogSection,
   certifications: CertificationsSection,
   publications: PublicationsSection,
   awards: AwardsSection,

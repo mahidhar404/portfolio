@@ -121,7 +121,7 @@ browser discover its LCP image until React has parsed, executed and rendered —
 pure discovery delay. A small Vite plugin reads the snapshot at build time and injects a
 `<link rel="preload" as="image">`, which took that to 0 ms. No snapshot simply means no hint.
 
-**Fonts load without blocking the first paint.** The Google Fonts stylesheet was blocking rendering
+**Fonts load without blocking the first paint.** (Superseded: the one typeface is now self-hosted.) The Google Fonts stylesheet was blocking rendering
 for 1.39 s. Fetching it as `media="print"` and promoting it on load makes it non-blocking, with a
 `<noscript>` copy for JavaScript-disabled browsers.
 
@@ -139,3 +139,33 @@ cold-start snapshot writes both, and still writes them for the static routes whe
 presence depended on whether anyone had run a build — which quietly changed what the component tests
 were exercising. The module is mocked to `null` in the shared setup, and one dedicated spec opts back
 in to test the cold-start path deliberately.
+
+## The 3D redesign
+
+**The brief.** The page is about the person: an AI engineer from India, in English. It should look like
+work at the front of the field, not like any product they have built. Products appear as projects, and
+nowhere else.
+
+**A kolam is the one big idea.** It is a single unbroken line looped around dots, drawn on South Indian
+doorsteps, and it is also a fair picture of a signal moving through a system. The hero builds one as
+real geometry, and a project without a cover image gets a flat looped figure drawn from its name. Rejected: a
+flag palette or stock motifs, which say "India" without saying anything about the person.
+
+**Raw WebGL 2, no 3D library.** The whole backdrop is 7 kB gzipped and arrives in its own chunk after the
+words. three.js alone would have cost more than the rest of the page. The price is that shader code is
+ours to maintain; it is confined to `src/field/`. Without WebGL 2 the page is complete, only plainer,
+and with reduced motion set, or motion paused with the button in the hero, it is drawn still.
+
+**"Find proof" retrieves and never generates.** It is BM25 over the portfolio's own lines, in the
+browser. A hosted model would read more fluently, and could also invent an achievement on a page whose
+only job is to be believed. It would need a key, a budget and abuse limits as well. A question with too
+little behind it is refused, and words that appear nowhere are named.
+
+**Naming a skill counts for less than having used it.** Skill lists match almost any technical question,
+so they are weighted below lines from real work.
+
+**Dark is the default theme.** The light in the sculpture needs a dark room. "System" and "light" are one
+click away and are remembered.
+
+**The interface is English only.** Half the page, the content, was never translated, so the switch
+promised something it did not do. i18next stays, so a language can come back as one file.

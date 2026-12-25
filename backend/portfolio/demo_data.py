@@ -12,7 +12,7 @@ from __future__ import annotations
 from typing import Any
 
 PROFILE: dict[str, Any] = {
-    "full_name": "Alexandra Reinhardt",
+    "full_name": "Ananya Rao",
     "headline": "Senior Backend Engineer — distributed systems & developer platforms",
     "tagline": "I make slow systems fast and complicated systems boring.",
     "summary_short": (
@@ -28,30 +28,30 @@ PROFILE: dict[str, Any] = {
         "I work best on teams that treat operability as a feature. I write the runbook "
         "before the launch, I instrument before I optimise, and I believe a system nobody "
         "can debug at 3am is not finished.\n\n"
-        "Currently based in Berlin, working across German and international teams."
+        "Currently based in Hyderabad, working with teams across India and abroad."
     ),
     "date_of_birth": "1993-04-18",
-    "place_of_birth": "Hamburg, Germany",
-    "nationality": "German",
+    "place_of_birth": "Pune, India",
+    "nationality": "Indian",
     "marital_status": "Single",
-    "current_city": "Berlin",
-    "country": "Germany",
+    "current_city": "Hyderabad",
+    "country": "India",
     "willing_to_relocate": True,
-    "work_authorisation": "EU citizen — no sponsorship required",
-    "email": "alexandra@example.com",
-    "phone": "+49 30 12345678",
+    "work_authorisation": "Indian citizen",
+    "email": "ananya@example.com",
+    "phone": "+91 00000 00000",
     "availability": "Open to senior and staff roles from March 2026",
     "years_experience": 8,
 }
 
 SITE_SETTINGS: dict[str, Any] = {
-    "site_title": "Alexandra Reinhardt",
+    "site_title": "Ananya Rao",
     "meta_description": (
-        "Senior backend engineer in Berlin working on distributed systems, payment "
+        "Senior backend engineer in Hyderabad working on distributed systems, payment "
         "infrastructure and developer platforms."
     ),
-    "primary_color": "#1E4FD8",
-    "accent_color": "#0EA5A4",
+    "primary_color": "#FF9A1F",
+    "accent_color": "#FF2F86",
     "default_locale": "en",
     "show_photo": True,
     "show_personal_details": True,
@@ -63,7 +63,7 @@ SOCIAL_LINKS: list[dict[str, Any]] = [
     {"platform": "GitHub", "url": "https://github.com/example", "icon": "github"},
     {"platform": "LinkedIn", "url": "https://linkedin.com/in/example", "icon": "linkedin"},
     {"platform": "Mastodon", "url": "https://hachyderm.io/@example", "icon": "mastodon"},
-    {"platform": "Email", "url": "mailto:alexandra@example.com", "icon": "mail"},
+    {"platform": "Email", "url": "mailto:ananya@example.com", "icon": "mail"},
 ]
 
 SKILL_CATEGORIES: list[dict[str, Any]] = [
@@ -137,11 +137,11 @@ SKILL_CATEGORIES: list[dict[str, Any]] = [
 
 EXPERIENCE: list[dict[str, Any]] = [
     {
-        "company": "Nordbank Digital",
+        "company": "Godavari Bank Digital",
         "company_url": "https://example.com",
         "role": "Senior Backend Engineer",
         "employment_type": "full_time",
-        "location": "Berlin, Germany",
+        "location": "Hyderabad, India",
         "is_remote": False,
         "start_date": "2022-09-01",
         "end_date": None,
@@ -162,11 +162,11 @@ EXPERIENCE: list[dict[str, Any]] = [
         "skills": ["Python", "Go", "PostgreSQL", "Kafka", "Kubernetes", "Incident response"],
     },
     {
-        "company": "Fleetwise GmbH",
+        "company": "Fleetwise India",
         "company_url": "https://example.com",
         "role": "Backend Engineer",
         "employment_type": "full_time",
-        "location": "Munich, Germany",
+        "location": "Bengaluru, India",
         "is_remote": True,
         "start_date": "2020-02-01",
         "end_date": "2022-08-31",
@@ -188,14 +188,14 @@ EXPERIENCE: list[dict[str, Any]] = [
         "company_url": "https://example.com",
         "role": "Software Engineer",
         "employment_type": "full_time",
-        "location": "Hamburg, Germany",
+        "location": "Pune, India",
         "is_remote": False,
         "start_date": "2018-07-01",
         "end_date": "2020-01-31",
         "is_current": False,
         "description": (
             "Full-stack work on a B2B e-commerce platform serving around 300 wholesale "
-            "customers across the DACH region."
+            "customers across South India."
         ),
         "highlights": [
             "Rebuilt the order-import pipeline, cutting a nightly four-hour batch job to "
@@ -205,11 +205,11 @@ EXPERIENCE: list[dict[str, Any]] = [
         "skills": ["Python", "Django", "PostgreSQL", "React"],
     },
     {
-        "company": "Technische Universität Berlin",
+        "company": "Deccan Institute of Technology",
         "company_url": "https://example.com",
-        "role": "Working Student — Distributed Systems Group",
+        "role": "Research Assistant — Distributed Systems Group",
         "employment_type": "working_student",
-        "location": "Berlin, Germany",
+        "location": "Hyderabad, India",
         "is_remote": False,
         "start_date": "2016-10-01",
         "end_date": "2018-03-31",
@@ -227,14 +227,14 @@ EXPERIENCE: list[dict[str, Any]] = [
 
 EDUCATION: list[dict[str, Any]] = [
     {
-        "institution": "Technische Universität Berlin",
-        "degree": "M.Sc. Computer Science",
+        "institution": "Deccan Institute of Technology",
+        "degree": "M.Tech Computer Science",
         "field_of_study": "Distributed Systems",
-        "grade_value": "1.3",
-        "grade_scale": "german_1_5",
+        "grade_value": "9.2",
+        "grade_scale": "cgpa_10",
         "start_date": "2016-10-01",
         "end_date": "2018-06-30",
-        "location": "Berlin, Germany",
+        "location": "Hyderabad, India",
         "thesis_title": "Latency-Aware Replica Placement in Geo-Distributed Key-Value Stores",
         "thesis_url": "https://example.com/thesis",
         "coursework": [
@@ -247,14 +247,14 @@ EDUCATION: list[dict[str, Any]] = [
         "description": "Graduated with distinction. Thesis awarded departmental honours.",
     },
     {
-        "institution": "Universität Hamburg",
-        "degree": "B.Sc. Computer Science",
+        "institution": "Coastal Andhra University College",
+        "degree": "B.Tech Computer Science",
         "field_of_study": "Software Engineering",
-        "grade_value": "1.7",
-        "grade_scale": "german_1_5",
+        "grade_value": "8.7",
+        "grade_scale": "cgpa_10",
         "start_date": "2013-10-01",
         "end_date": "2016-09-30",
-        "location": "Hamburg, Germany",
+        "location": "Pune, India",
         "thesis_title": "Static Analysis for Detecting Race Conditions in Go Programs",
         "coursework": [
             "Algorithms & Data Structures",
@@ -353,7 +353,7 @@ PROJECTS: list[dict[str, Any]] = [
             "deliberately small feature set: HTTP checks, TCP checks, and three notification "
             "backends. No plugin system, no scripting.\n\n"
             "## The result\n\n"
-            "2,400 checks a minute in 40MB of RAM on a €4/month VPS."
+            "2,400 checks a minute in 40MB of RAM on a ₹400/month VPS."
         ),
         "skills": ["Go", "Docker", "Prometheus"],
     },
@@ -463,18 +463,18 @@ CERTIFICATIONS: list[dict[str, Any]] = [
         "credential_url": "https://example.com/verify/terraform",
     },
     {
-        "name": "Goethe-Zertifikat C2",
-        "issuer": "Goethe-Institut",
+        "name": "Certified ScrumMaster",
+        "issuer": "Scrum Alliance",
         "issue_date": "2015-07-01",
-        "credential_id": "GI-C2-2015-3391",
+        "credential_id": "CSM-2015-3391",
     },
 ]
 
 PUBLICATIONS: list[dict[str, Any]] = [
     {
         "title": "Latency-Aware Replica Placement in Geo-Distributed Key-Value Stores",
-        "authors": "A. Reinhardt, M. Køhler, T. Bauer",
-        "venue": "European Conference on Computer Systems (EuroSys), Workshop Track",
+        "authors": "A. Rao, M. Krishnan, T. Menon",
+        "venue": "Conference on Data Systems, Workshop Track",
         "date": "2018-04-24",
         "doi": "10.1145/0000000.0000000",
         "url": "https://example.com/paper",
@@ -489,7 +489,7 @@ PUBLICATIONS: list[dict[str, Any]] = [
 AWARDS: list[dict[str, Any]] = [
     {
         "title": "Engineering Excellence Award",
-        "issuer": "Nordbank Digital",
+        "issuer": "Godavari Bank Digital",
         "date": "2024-01-18",
         "description": (
             "Awarded for the ledger partitioning migration — delivered with zero downtime "
@@ -498,21 +498,21 @@ AWARDS: list[dict[str, Any]] = [
     },
     {
         "title": "Best Workshop Paper",
-        "issuer": "EuroSys 2018",
+        "issuer": "Conference on Data Systems 2018",
         "date": "2018-04-24",
         "description": "Awarded for the replica-placement paper in the student workshop track.",
     },
 ]
 
 LANGUAGES: list[dict[str, Any]] = [
-    {"name": "German", "level": "native", "notes": "Mother tongue"},
+    {"name": "Telugu", "level": "native", "notes": "Mother tongue"},
     {"name": "English", "level": "C2", "notes": "Working language for eight years"},
-    {"name": "French", "level": "B1", "notes": "Conversational"},
+    {"name": "Hindi", "level": "C1", "notes": "Fluent"},
 ]
 
 VOLUNTEERING: list[dict[str, Any]] = [
     {
-        "organisation": "Code Curious Berlin",
+        "organisation": "Code Curious Hyderabad",
         "role": "Volunteer mentor",
         "start_date": "2021-03-01",
         "end_date": None,
@@ -523,7 +523,7 @@ VOLUNTEERING: list[dict[str, Any]] = [
         ),
     },
     {
-        "organisation": "PyLadies Hamburg",
+        "organisation": "PyLadies Vizag",
         "role": "Workshop organiser",
         "start_date": "2017-01-01",
         "end_date": "2019-12-31",
@@ -535,49 +535,80 @@ VOLUNTEERING: list[dict[str, Any]] = [
 TALKS: list[dict[str, Any]] = [
     {
         "title": "Migrating 400 Million Rows Without Waking Anyone Up",
-        "event": "PyCon DE 2024",
+        "event": "PyCon India 2024",
         "date": "2024-04-22",
         "url": "https://example.com/talk-1",
         "slides_url": "https://example.com/slides-1",
     },
     {
         "title": "Your Ledger Is Probably Wrong",
-        "event": "Berlin Backend Meetup",
+        "event": "Hyderabad Backend Meetup",
         "date": "2023-09-14",
         "url": "https://example.com/talk-2",
     },
     {
         "title": "Observability for People Who Hate Dashboards",
-        "event": "SREcon EMEA",
+        "event": "SREcon India",
         "date": "2022-10-11",
         "slides_url": "https://example.com/slides-3",
+    },
+]
+
+POSTS: list[dict[str, Any]] = [
+    {
+        "title": "The migration nobody noticed",
+        "summary": "Moving 400 million rows is mostly a plan for what happens when you stop.",
+        "published_on": "2024-05-06",
+        "body": (
+            "The hard part of a large migration is not moving the rows. It is being able to "
+            "stop halfway on a Tuesday afternoon and go home.\n\n"
+            "## Make every step reversible\n\n"
+            "We wrote to both ledgers for six weeks and read from the old one. Each day a job "
+            "compared a sample of balances. Only when it had been quiet for ten days did we "
+            "move reads across, one per cent at a time.\n\n"
+            "## Decide the stop rule first\n\n"
+            "Before the first row moved we agreed on the number that would make us roll back. "
+            "Agreeing on it calmly is easy. Agreeing on it at 3am is not."
+        ),
+    },
+    {
+        "title": "Write the runbook before the launch",
+        "summary": "If you cannot describe how a system fails, you are not ready to ship it.",
+        "published_on": "2023-02-14",
+        "body": (
+            "A runbook written after an outage describes that outage. A runbook written before "
+            "the launch describes the system.\n\n"
+            "I start with three questions. What will page us first? What does the person on "
+            "call look at? What can they safely switch off?\n\n"
+            "Every answer that begins with *it depends* is a design problem, found early."
+        ),
     },
 ]
 
 INTERESTS: list[dict[str, Any]] = [
     {"name": "Long-distance cycling", "icon": "bike"},
     {"name": "Film photography", "icon": "camera"},
-    {"name": "Bread baking", "icon": "wheat"},
-    {"name": "Classical piano", "icon": "music"},
+    {"name": "Filter coffee", "icon": "wheat"},
+    {"name": "Carnatic music", "icon": "music"},
     {"name": "Trail running", "icon": "mountain"},
 ]
 
 REFERENCES: list[dict[str, Any]] = [
     {
-        "name": "Dr. Martina Køhler",
+        "name": "Dr. Meera Krishnan",
         "role": "VP Engineering",
-        "company": "Nordbank Digital",
+        "company": "Godavari Bank Digital",
         "relationship": "Direct manager, 2022–present",
-        "email": "m.koehler@example.com",
-        "phone": "+49 30 98765432",
+        "email": "m.krishnan@example.com",
+        "phone": "+91 00000 00001",
         "is_public": False,
     },
     {
-        "name": "Tobias Bauer",
+        "name": "Tarun Menon",
         "role": "Principal Engineer",
-        "company": "Fleetwise GmbH",
+        "company": "Fleetwise India",
         "relationship": "Technical mentor and peer, 2020–2022",
-        "email": "t.bauer@example.com",
+        "email": "t.menon@example.com",
         "is_public": False,
     },
 ]

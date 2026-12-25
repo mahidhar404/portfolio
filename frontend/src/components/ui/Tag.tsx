@@ -14,8 +14,8 @@ export function Tag({
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full border px-2.5 py-0.5 font-mono text-[11px] tracking-wide",
-        active ? "border-brand bg-brand/10 text-brand" : "border-rule bg-raised text-muted",
+        "inline-flex items-center rounded-md px-2.5 py-0.5 text-[0.95rem]",
+        active ? "bg-hue-soft text-hue-deep" : "bg-raised text-muted",
         className,
       )}
     >

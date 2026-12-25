@@ -14,17 +14,17 @@ export function ReferencesSection({ data, id, title, eyebrow }: SectionProps) {
       <div className="grid gap-4 md:grid-cols-2">
         {data.references.map((person) => (
           <Card key={person.id} className="print-break-inside-avoid space-y-1.5">
-            <h3 className="font-semibold">{person.name}</h3>
-            <p className="text-sm text-muted">
+            <h3 className="font-display text-xl font-semibold">{person.name}</h3>
+            <p className="text-[0.98rem] text-muted">
               {[person.role, person.company].filter(Boolean).join(" · ")}
             </p>
             {person.relationship ? (
-              <p className="text-sm text-faint">{person.relationship}</p>
+              <p className="text-[0.98rem] text-muted">{person.relationship}</p>
             ) : null}
 
             {/* The backend blanks these unless the reference is explicitly public. */}
             {person.email || person.phone ? (
-              <p className="space-x-3 pt-1 text-sm">
+              <p className="space-x-3 pt-1 text-[0.98rem]">
                 {person.email ? (
                   <a href={`mailto:${person.email}`} className="text-brand hover:underline">
                     {person.email}
@@ -33,7 +33,9 @@ export function ReferencesSection({ data, id, title, eyebrow }: SectionProps) {
                 {person.phone ? <span className="tabular text-muted">{person.phone}</span> : null}
               </p>
             ) : (
-              <p className="pt-1 text-sm text-faint italic">{t("common.availableOnRequest")}</p>
+              <p className="pt-1 text-[0.98rem] text-muted italic">
+                {t("common.availableOnRequest")}
+              </p>
             )}
           </Card>
         ))}

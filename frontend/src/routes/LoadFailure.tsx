@@ -7,11 +7,7 @@ export function LoadFailure({ error, onRetry }: { error: Error; onRetry: () => v
     <div className="mx-auto flex max-w-lg flex-col items-center gap-4 px-5 py-32 text-center">
       <h1 className="font-display text-2xl font-semibold">{t("error.sectionTitle")}</h1>
       <p className="text-muted">{error.message}</p>
-      <button
-        type="button"
-        onClick={onRetry}
-        className="rounded-md bg-brand px-5 py-2.5 text-sm font-semibold text-on-brand"
-      >
+      <button type="button" onClick={onRetry} className="btn btn-sun">
         {t("error.retry")}
       </button>
     </div>

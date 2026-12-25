@@ -63,7 +63,6 @@ export default defineConfig({
           )
             return "react";
           if (id.includes("@tanstack")) return "query";
-          if (id.includes("framer-motion") || id.includes("motion-dom")) return "motion";
           if (id.includes("i18next")) return "i18n";
           // react-markdown is deliberately NOT named here: forcing it into a
           // shared chunk makes Vite modulepreload it, which defeats the lazy
