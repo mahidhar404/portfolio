@@ -12,7 +12,7 @@ export default function MarkdownRenderer({ children }: { children: string }) {
       remarkPlugins={[remarkGfm]}
       components={{
         h2: ({ children: c }) => (
-          <h3 className="font-display text-lg font-semibold text-ink">{c}</h3>
+          <h3 className="pt-3 font-display text-2xl font-semibold text-ink">{c}</h3>
         ),
         h3: ({ children: c }) => <h4 className="font-semibold text-ink">{c}</h4>,
         p: ({ children: c }) => <p className="max-w-[68ch]">{c}</p>,

@@ -1,76 +1,79 @@
-import { motion, useReducedMotion } from "framer-motion";
-import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 
 import type { ProjectList } from "@/api/types";
 import { Image } from "@/components/ui/Image";
+import { Signature } from "@/components/ui/Signature";
 import { Tag } from "@/components/ui/Tag";
 import { cn } from "@/lib/cn";
+import type { Hue } from "@/sections/hues";
 
-export function ProjectCard({ project, eager = false }: { project: ProjectList; eager?: boolean }) {
+interface ProjectCardProps {
+  project: ProjectList;
+  hue: Hue;
+  eager?: boolean;
+  /** Span the row, picture beside the words. An odd count opens with one of these. */
+  wide?: boolean;
+}
+
+export function ProjectCard({ project, hue, eager = false, wide = false }: ProjectCardProps) {
   const { t } = useTranslation();
-  const reduceMotion = useReducedMotion();
   const metrics = Object.entries(project.metrics ?? {}).slice(0, 3);
 
   return (
-    <motion.article
-      layout
-      initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
-      transition={{ duration: 0.3 }}
+    <article
+      data-hue={hue}
       className={cn(
-        "group flex flex-col overflow-hidden rounded-lg border border-rule bg-surface",
-        "shadow-[var(--shadow-card)] transition-shadow hover:shadow-[var(--shadow-lift)]",
+        "group flex flex-col overflow-hidden rounded-panel border border-rule bg-surface/92 backdrop-blur-sm transition-colors hover:border-hue",
+        wide && "sm:col-span-2 lg:grid lg:grid-cols-[1fr_1.15fr]",
       )}
     >
       {/* The cover is a convenience target for pointer users. The heading below
           links to the same place, so this one is hidden from assistive tech and
           removed from the tab order rather than duplicating the link. */}
-      <Link
-        to={`/projects/${project.slug}`}
-        aria-hidden="true"
-        tabIndex={-1}
-        className="block focus-visible:outline-offset-[-2px]"
-      >
-        <Image
-          src={project.cover_image}
-          alt=""
-          width={1200}
-          height={675}
-          eager={eager}
-          fallback={project.title}
-          className="w-full"
-        />
+      <Link to={`/projects/${project.slug}`} aria-hidden="true" tabIndex={-1} className="block">
+        {project.cover_image ? (
+          <Image
+            src={project.cover_image}
+            alt=""
+            width={1200}
+            height={675}
+            eager={eager}
+            fallback={project.title}
+            className="w-full"
+          />
+        ) : (
+          <div
+            className={cn(
+              "flex aspect-video items-center justify-center overflow-hidden bg-hue-soft",
+              wide && "lg:aspect-auto lg:h-full",
+            )}
+          >
+            <Signature
+              name={project.title}
+              className="w-3/4 transition-transform duration-700 ease-out group-hover:rotate-[24deg]"
+            />
+          </div>
+        )}
       </Link>
 
-      <div className="flex flex-1 flex-col gap-3 p-5">
-        <div className="flex items-start justify-between gap-3">
-          <h3 className="font-display text-lg leading-snug font-semibold">
-            <Link
-              to={`/projects/${project.slug}`}
-              className="underline-offset-4 group-hover:underline"
-            >
-              {project.title}
-            </Link>
-          </h3>
-          {project.is_featured ? (
-            <Tag active className="shrink-0">
-              {t("common.featured")}
-            </Tag>
-          ) : null}
-        </div>
+      <div className="flex flex-1 flex-col gap-3 p-5 sm:p-6">
+        <h3 className="font-display text-2xl leading-tight font-bold">
+          <Link to={`/projects/${project.slug}`} className="underline-offset-4 hover:underline">
+            {project.title}
+          </Link>
+        </h3>
 
-        <p className="text-sm leading-relaxed text-muted">{project.summary}</p>
+        <p className="leading-snug text-muted">{project.summary}</p>
 
         {metrics.length > 0 ? (
-          <dl className="flex flex-wrap gap-x-5 gap-y-1 border-t border-rule pt-3">
+          <dl className="flex flex-wrap gap-x-6 gap-y-2 pt-1">
             {metrics.map(([label, value]) => (
-              <div key={label}>
-                <dt className="font-mono text-[10px] tracking-[0.12em] text-faint uppercase">
-                  {label}
-                </dt>
-                <dd className="tabular text-sm font-semibold text-brand">{String(value)}</dd>
+              <div key={label} className="flex flex-col-reverse">
+                <dt className="text-base text-muted">{label}</dt>
+                <dd className="tabular font-display text-2xl leading-tight font-bold text-hue-deep">
+                  {String(value)}
+                </dd>
               </div>
             ))}
           </dl>
@@ -84,8 +87,11 @@ export function ProjectCard({ project, eager = false }: { project: ProjectList; 
           </div>
         ) : null}
 
-        <div className="flex flex-wrap gap-4 pt-1 text-sm">
-          <Link to={`/projects/${project.slug}`} className="font-medium text-brand hover:underline">
+        <div className="flex flex-wrap gap-5 pt-1">
+          <Link
+            to={`/projects/${project.slug}`}
+            className="font-semibold text-brand hover:underline"
+          >
             {t("common.viewCaseStudy")} →
           </Link>
           {project.repo_url ? (
@@ -110,6 +116,6 @@ export function ProjectCard({ project, eager = false }: { project: ProjectList; 
           ) : null}
         </div>
       </div>
-    </motion.article>
+    </article>
   );
 }

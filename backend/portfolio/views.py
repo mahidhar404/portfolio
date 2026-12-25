@@ -28,6 +28,7 @@ from .models import (
     Experience,
     Interest,
     Language,
+    Post,
     Profile,
     Project,
     Publication,
@@ -54,6 +55,9 @@ from .serializers import (
     LanguageSerializer,
     LanguageWriteSerializer,
     PortfolioSerializer,
+    PostDetailSerializer,
+    PostListSerializer,
+    PostWriteSerializer,
     ProfileSerializer,
     ProfileWriteSerializer,
     ProjectDetailSerializer,
@@ -94,14 +98,20 @@ VERSIONED_MODELS: tuple[type[Model], ...] = (
     Volunteering,
     Interest,
     Talk,
+    Post,
     Reference,
 )
 
 
-def content_version() -> str:
-    """Latest ``updated_at`` across all content, in a single query.
+#: Raise this whenever the payload changes shape. A browser that kept the old body
+#: would otherwise be told "304, still current" and hand it to a newer frontend.
+PAYLOAD_VERSION = 2
 
-    Used as the ETag: any admin edit anywhere changes it, and nothing else does.
+
+def content_version() -> str:
+    """Payload shape plus the latest ``updated_at`` across all content, in one query.
+
+    Used as the ETag: an admin edit or a new payload shape changes it, nothing else.
     Written as raw SQL because ``QuerySet.union()`` cannot slice its operands on
     SQLite. Table names come from Django's model metadata, never from input.
     """
@@ -114,8 +124,8 @@ def content_version() -> str:
         row = cursor.fetchone()
     latest = row[0] if row else None
     if latest is None:
-        return "empty"
-    return hashlib.sha1(str(latest).encode()).hexdigest()[:16]  # noqa: S324
+        return f"empty-{PAYLOAD_VERSION}"
+    return hashlib.sha1(f"{PAYLOAD_VERSION}:{latest}".encode()).hexdigest()[:16]  # noqa: S324
 
 
 class PublicReadMixin:
@@ -205,6 +215,7 @@ def build_portfolio_payload() -> dict[str, Any]:
         "volunteering": Volunteering.objects.filter(is_published=True),
         "interests": Interest.objects.filter(is_published=True),
         "talks": Talk.objects.filter(is_published=True),
+        "posts": Post.objects.filter(is_published=True),
         "references": (
             Reference.objects.filter(is_published=True)
             if site_settings.show_references
@@ -332,6 +343,20 @@ class TalkViewSet(ContentViewSet):
     read_serializer_class = TalkSerializer
     write_serializer_class = TalkWriteSerializer
     search_fields = ["title", "event"]
+
+
+class PostViewSet(ContentViewSet):
+    queryset = Post.objects.all()
+    read_serializer_class = PostListSerializer
+    write_serializer_class = PostWriteSerializer
+    lookup_field = "slug"
+    search_fields = ["title", "summary", "body"]
+    ordering_fields = ["published_on", "title"]
+
+    def get_serializer_class(self) -> type[Any]:
+        if self.action == "retrieve" and self.request.method == "GET":
+            return PostDetailSerializer
+        return super().get_serializer_class()
 
 
 class SocialLinkViewSet(ContentViewSet):

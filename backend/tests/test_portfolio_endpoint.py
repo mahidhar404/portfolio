@@ -34,7 +34,7 @@ class TestShape:
             "settings", "profile", "section_order", "social_links", "experience",
             "education", "skill_categories", "projects", "certifications",
             "publications", "awards", "languages", "volunteering", "interests",
-            "talks", "references", "generated_at",
+            "talks", "posts", "references", "generated_at",
         ):
             assert key in payload, f"missing {key}"
 

@@ -1,4 +1,4 @@
-/** Date and text helpers. Locale-aware because the site ships EN and DE. */
+/** Date and text helpers. Locale-aware, with English as the default. */
 
 const MONTH_YEAR: Intl.DateTimeFormatOptions = { month: "short", year: "numeric" };
 

@@ -226,6 +226,7 @@ export function makePortfolio(overrides: PortfolioOverrides = {}): Portfolio {
     volunteering: [],
     interests: [{ id: 1, name: "Cycling", icon: "", order: 0 }],
     talks: [],
+    posts: [],
     references: [],
     generated_at: "2026-01-01T00:00:00Z",
   } as unknown as Portfolio;

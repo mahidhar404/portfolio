@@ -1,96 +1,107 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import type { Portfolio } from "@/api/types";
+import { AskPortfolio } from "@/ask/AskPortfolio";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { Image } from "@/components/ui/Image";
 import { initials, mediaUrl } from "@/lib/format";
+import { readPreference, writePreference } from "@/lib/storage";
+
+// Decoration must never delay the words, so it arrives in its own chunk.
+const Field = lazy(() => import("@/field/Field"));
+
+const MOTION_KEY = "portfolio-motion";
+
+/** What the visitor chose here, or else what their system asks for. */
+function prefersStill(): boolean {
+  const chosen = readPreference(MOTION_KEY);
+  if (chosen) return chosen === "pause";
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
 
 export function Hero({ data }: { data: Portfolio }) {
   const { t } = useTranslation();
-  const reduceMotion = useReducedMotion();
+  const [answering, setAnswering] = useState(false);
+  const [still, setStill] = useState(prefersStill);
+  useEffect(() => {
+    const system = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const follow = () => setStill(prefersStill());
+    system.addEventListener("change", follow);
+    return () => system.removeEventListener("change", follow);
+  }, []);
   const { profile, settings, social_links: socialLinks } = data;
-  const resume = profile.resume_pdf_en ?? profile.resume_pdf_de;
-
-  const rise = (delay: number) =>
-    reduceMotion
-      ? {}
-      : {
-          initial: { opacity: 0, y: 18 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.5, delay },
-        };
 
   return (
-    <section className="border-b border-rule py-16 md:py-24" aria-label="Introduction">
-      <div className="grid items-center gap-10 md:grid-cols-[1fr_auto]">
-        <div className="max-w-2xl">
-          {profile.availability ? (
-            <motion.p
-              {...rise(0)}
-              className="mb-5 inline-flex items-center gap-2 rounded-full border border-brand bg-brand/10 px-3.5 py-1.5 text-xs text-brand"
-            >
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-brand" />
-              {profile.availability}
-            </motion.p>
-          ) : null}
+    <section aria-label={profile.full_name}>
+      <ErrorBoundary fallback={() => null}>
+        <Suspense fallback={null}>
+          <Field answering={answering} still={still} />
+        </Suspense>
+      </ErrorBoundary>
 
-          <motion.h1
-            {...rise(0.05)}
-            className="font-display text-4xl leading-[1.05] font-semibold tracking-tight text-balance md:text-6xl"
-          >
-            {profile.full_name}
-          </motion.h1>
-
-          {profile.headline ? (
-            <motion.p {...rise(0.12)} className="mt-4 text-lg text-muted md:text-xl">
-              {profile.headline}
-            </motion.p>
-          ) : null}
-
-          {profile.tagline ? (
-            <motion.p {...rise(0.18)} className="mt-3 max-w-[58ch] text-muted">
-              {profile.tagline}
-            </motion.p>
-          ) : null}
-
-          <motion.div {...rise(0.24)} className="mt-7 flex flex-wrap items-center gap-3">
-            {resume ? (
-              <a
-                href={mediaUrl(resume)}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="rounded-md bg-brand px-5 py-2.5 text-sm font-semibold text-on-brand transition-opacity hover:opacity-90"
-              >
-                {t("common.downloadResume")}
-              </a>
-            ) : null}
-            {socialLinks.map((link) => (
-              <a
-                key={link.id}
-                href={link.url}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="rounded-md border border-rule bg-surface px-4 py-2.5 text-sm text-muted transition-colors hover:border-brand hover:text-ink"
-              >
-                {link.platform}
-              </a>
-            ))}
-          </motion.div>
-        </div>
-
-        {settings.show_photo && profile.photo ? (
-          <motion.div {...rise(0.1)}>
+      <div className="mx-auto flex min-h-[calc(100svh-4rem)] max-w-7xl flex-col justify-center gap-9 px-5 pt-[38svh] pb-16 lg:pt-14">
+        <div className="max-w-3xl lg:max-w-xl">
+          {settings.show_photo && profile.photo ? (
             <Image
               src={profile.photo}
               alt={profile.full_name}
-              width={280}
-              height={340}
+              width={96}
+              height={96}
               eager
               fallback={initials(profile.full_name)}
-              className="w-44 rounded-xl border border-rule shadow-[var(--shadow-lift)] md:w-64"
+              className="mb-6 w-20 rounded-full"
             />
-          </motion.div>
-        ) : null}
+          ) : null}
+          <h1 className="font-display text-[clamp(3.25rem,9vw,7rem)] leading-[0.88] font-extrabold tracking-[-0.035em] text-balance">
+            {profile.full_name}
+          </h1>
+          {profile.headline ? (
+            <p className="mt-6 font-display text-2xl leading-tight font-semibold text-balance text-brand md:text-3xl">
+              {profile.headline}
+            </p>
+          ) : null}
+          {profile.tagline ? (
+            <p className="mt-3 max-w-[46ch] text-xl leading-snug text-muted">{profile.tagline}</p>
+          ) : null}
+        </div>
+
+        <AskPortfolio data={data} onAnswer={setAnswering} />
+
+        <div className="flex max-w-2xl flex-wrap items-center gap-x-6 gap-y-3">
+          {profile.resume_pdf_en ? (
+            <a
+              href={mediaUrl(profile.resume_pdf_en)}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="btn"
+            >
+              {t("common.downloadResume")}
+            </a>
+          ) : null}
+          {socialLinks.map((link) => (
+            <a
+              key={link.id}
+              href={link.url}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="py-2 font-medium underline decoration-rule decoration-2 underline-offset-4 hover:decoration-brand"
+            >
+              {link.platform}
+            </a>
+          ))}
+          <button
+            type="button"
+            onClick={() => {
+              writePreference(MOTION_KEY, still ? "play" : "pause");
+              setStill(!still);
+            }}
+            className="no-print cursor-pointer py-2 text-muted hover:text-ink"
+          >
+            {t(still ? "motion.play" : "motion.pause")}
+          </button>
+          {profile.availability ? <p className="w-full text-good">{profile.availability}</p> : null}
+        </div>
       </div>
     </section>
   );

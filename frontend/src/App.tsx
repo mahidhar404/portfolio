@@ -16,6 +16,10 @@ const ProjectsPage = lazy(() =>
 const ProjectDetailPage = lazy(() =>
   import("@/routes/ProjectDetailPage").then((m) => ({ default: m.ProjectDetailPage })),
 );
+const BlogPage = lazy(() => import("@/routes/BlogPage").then((m) => ({ default: m.BlogPage })));
+const BlogPostPage = lazy(() =>
+  import("@/routes/BlogPostPage").then((m) => ({ default: m.BlogPostPage })),
+);
 const ResumePage = lazy(() =>
   import("@/routes/ResumePage").then((m) => ({ default: m.ResumePage })),
 );
@@ -50,7 +54,7 @@ export function App() {
         href="#main"
         className="sr-only rounded-md bg-brand px-4 py-2 text-on-brand focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50"
       >
-        Skip to content
+        {t("common.skip")}
       </a>
 
       {data ? <Header data={data} /> : null}
@@ -58,7 +62,7 @@ export function App() {
       <main id="main">
         <Suspense
           fallback={
-            <div className="mx-auto max-w-6xl px-5">
+            <div className="mx-auto max-w-7xl px-5">
               <SectionSkeleton />
             </div>
           }
@@ -67,6 +71,8 @@ export function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/projects" element={<ProjectsPage />} />
             <Route path="/projects/:slug" element={<ProjectDetailPage />} />
+            <Route path="/blog" element={<BlogPage />} />
+            <Route path="/blog/:slug" element={<BlogPostPage />} />
             <Route path="/resume" element={<ResumePage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
@@ -74,12 +80,12 @@ export function App() {
       </main>
 
       {data ? (
-        <footer className="no-print mt-16 border-t border-rule py-8">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 text-sm text-faint">
+        <footer className="no-print border-t border-rule bg-canvas py-8">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 text-[0.95rem] text-muted">
             <p>
               © {new Date().getFullYear()} {data.profile.full_name}
             </p>
-            <p className="font-mono text-xs">
+            <p>
               {t("nav.resume")} · {data.social_links.map((link) => link.platform).join(" · ")}
             </p>
           </div>

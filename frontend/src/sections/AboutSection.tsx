@@ -16,7 +16,11 @@ export function AboutSection({ data, id, title, eyebrow }: SectionProps) {
   // The portrait lives in the hero; repeating it here would just be noise.
   return (
     <Section id={id} title={title} eyebrow={eyebrow}>
-      {body ? <Markdown className="text-[1.02rem]">{body}</Markdown> : null}
+      {body ? (
+        <Markdown className="text-xl text-ink md:text-2xl md:leading-relaxed [&_p]:max-w-[62ch]">
+          {body}
+        </Markdown>
+      ) : null}
       {settings.show_personal_details ? <PersonalDetails profile={profile} /> : null}
     </Section>
   );
@@ -36,14 +40,14 @@ function PersonalDetails({ profile }: { profile: Portfolio["profile"] }) {
   if (present.length === 0) return null;
 
   return (
-    <div className="mt-6 rounded-lg border border-rule bg-surface p-5">
-      <h3 className="mb-3 font-mono text-[11px] tracking-[0.14em] text-brand uppercase">
+    <div className="mt-6 rounded-panel bg-surface/90 p-5">
+      <h3 className="mb-3 font-display text-base font-medium text-muted">
         {t("resume.personalDetails")}
       </h3>
-      <dl className="grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
+      <dl className="grid gap-x-8 gap-y-2 text-[0.98rem] sm:grid-cols-2">
         {present.map(([label, value]) => (
           <div key={label} className="flex gap-2">
-            <dt className="text-faint">{label}</dt>
+            <dt className="text-muted">{label}</dt>
             <dd className="text-ink">{value}</dd>
           </div>
         ))}

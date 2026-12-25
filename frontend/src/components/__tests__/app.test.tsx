@@ -81,6 +81,18 @@ describe("HomePage", () => {
   });
 });
 
+describe("the moving backdrop", () => {
+  it("can be paused, and stays paused on the next visit", async () => {
+    const user = userEvent.setup();
+    const first = renderWithProviders(<HomePage />);
+    await user.click(await screen.findByRole("button", { name: /pause motion/i }));
+    first.unmount();
+
+    renderWithProviders(<HomePage />);
+    expect(await screen.findByRole("button", { name: /play motion/i })).toBeInTheDocument();
+  });
+});
+
 describe("contact form", () => {
   it("submits and confirms", async () => {
     const user = userEvent.setup();

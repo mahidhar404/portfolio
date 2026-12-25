@@ -30,21 +30,19 @@ export function ContactSection({ data, id, title, eyebrow }: SectionProps) {
 
   return (
     <Section id={id} title={title} eyebrow={eyebrow}>
-      <div className="grid gap-10 md:grid-cols-2">
-        <div className="space-y-4">
-          {profile.availability ? (
-            <p className="inline-flex items-center gap-2 rounded-full border border-brand bg-brand/10 px-3.5 py-1.5 text-sm text-brand">
-              <span aria-hidden="true" className="size-2 rounded-full bg-brand" />
-              {profile.availability}
-            </p>
-          ) : null}
+      <div className="grid gap-10 md:grid-cols-[1fr_1.3fr]">
+        <div className="flex flex-col items-start gap-4">
+          {profile.availability ? <p className="text-good">{profile.availability}</p> : null}
 
-          <dl className="space-y-2 text-sm">
+          <dl className="space-y-2 text-lg">
             {profile.email ? (
               <div className="flex gap-2">
-                <dt className="text-faint">Email</dt>
+                <dt className="text-muted">{t("common.email")}</dt>
                 <dd>
-                  <a href={`mailto:${profile.email}`} className="text-brand hover:underline">
+                  <a
+                    href={`mailto:${profile.email}`}
+                    className="break-all text-brand underline underline-offset-4"
+                  >
                     {profile.email}
                   </a>
                 </dd>
@@ -52,7 +50,7 @@ export function ContactSection({ data, id, title, eyebrow }: SectionProps) {
             ) : null}
             {profile.current_city || profile.country ? (
               <div className="flex gap-2">
-                <dt className="text-faint">Location</dt>
+                <dt className="text-muted">{t("common.location")}</dt>
                 <dd className="text-ink">
                   {[profile.current_city, profile.country].filter(Boolean).join(", ")}
                 </dd>
@@ -64,12 +62,7 @@ export function ContactSection({ data, id, title, eyebrow }: SectionProps) {
             <ul className="flex flex-wrap gap-3 pt-2">
               {socialLinks.map((link) => (
                 <li key={link.id}>
-                  <a
-                    href={link.url}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="rounded-full border border-rule bg-surface px-4 py-1.5 text-sm text-muted transition-colors hover:border-brand hover:text-ink"
-                  >
+                  <a href={link.url} target="_blank" rel="noreferrer noopener" className="btn">
                     {link.platform}
                   </a>
                 </li>
@@ -78,7 +71,11 @@ export function ContactSection({ data, id, title, eyebrow }: SectionProps) {
           ) : null}
         </div>
 
-        <form onSubmit={handleSubmit} className="no-print space-y-4" noValidate>
+        <form
+          onSubmit={handleSubmit}
+          className="no-print space-y-4 rounded-panel bg-surface/90 p-5 border border-rule sm:p-7"
+          noValidate
+        >
           <Field
             id="contact-name"
             label={t("contact.name")}
@@ -126,20 +123,16 @@ export function ContactSection({ data, id, title, eyebrow }: SectionProps) {
             />
           </div>
 
-          <button
-            type="submit"
-            disabled={mutation.isPending}
-            className="rounded-md bg-brand px-5 py-2.5 text-sm font-semibold text-on-brand transition-opacity hover:opacity-90 disabled:opacity-60"
-          >
+          <button type="submit" disabled={mutation.isPending} className="btn btn-sun">
             {mutation.isPending ? t("contact.sending") : t("contact.send")}
           </button>
 
-          <div aria-live="polite" className="min-h-6 text-sm">
-            {mutation.isSuccess ? <p className="text-brand">{t("contact.sent")}</p> : null}
+          <div aria-live="polite" className="min-h-6">
+            {mutation.isSuccess ? (
+              <p className="font-semibold text-good">{t("contact.sent")}</p>
+            ) : null}
             {mutation.isError ? (
-              <p className="text-red-600 dark:text-red-400">
-                {throttled ? t("contact.throttled") : t("contact.error")}
-              </p>
+              <p className="text-stop">{throttled ? t("contact.throttled") : t("contact.error")}</p>
             ) : null}
           </div>
         </form>
@@ -170,14 +163,14 @@ function Field({
   required = false,
 }: FieldProps) {
   const inputClass = cn(
-    "w-full rounded-md border bg-surface px-3 py-2 text-sm text-ink",
+    "w-full rounded-lg border bg-canvas px-4 py-3 text-ink",
     "placeholder:text-faint focus:border-brand focus:outline-none",
-    error ? "border-red-500" : "border-rule",
+    error ? "border-stop" : "border-rule",
   );
 
   return (
     <div className="space-y-1.5">
-      <label htmlFor={id} className="block text-sm font-medium text-muted">
+      <label htmlFor={id} className="block font-display font-medium">
         {label}
         {required ? <span aria-hidden="true"> *</span> : null}
       </label>
@@ -205,7 +198,7 @@ function Field({
         />
       )}
       {error ? (
-        <p id={`${id}-error`} className="text-xs text-red-600 dark:text-red-400">
+        <p id={`${id}-error`} className="text-sm font-semibold text-stop">
           {error}
         </p>
       ) : null}

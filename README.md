@@ -44,7 +44,7 @@ make dev-frontend
 ```
 
 Open **http://localhost:5173** and you will see a complete portfolio for a fictional engineer
-called Alexandra Reinhardt. That demo content is what you are about to replace with your own.
+called Ananya Rao. That demo content is what you are about to replace with your own.
 
 Prefer containers? `make docker-up` runs Postgres, the API, and the frontend together.
 
@@ -250,7 +250,8 @@ Say you want a "Patents" section. Five steps, and no layout code changes:
 4. **Types** — `make gen-api`. This regenerates the TypeScript from your models.
 5. **Component** — write `frontend/src/sections/PatentsSection.tsx` and add one line to the registry
    in `frontend/src/sections/index.ts`. Add `"patents"` to `SECTION_KEYS` in `src/api/types.ts` and
-   a label in `src/i18n/en.json` + `de.json`.
+   a hue in `src/sections/hues.ts`, and
+   a label in `src/i18n/en.json`.
 
 Then tick it on in **Site settings → sections** and drag it where you want it.
 
@@ -271,6 +272,8 @@ make e2e           # Playwright against a real build and a real API
 
 ## Measured results
 
+Lighthouse, before the 3D redesign (not yet measured again):
+
 | | Desktop | Mobile |
 |---|---|---|
 | Performance | 100 | 89 |
@@ -278,8 +281,8 @@ make e2e           # Playwright against a real build and a real API
 | Best Practices | 100 | 100 |
 | SEO | 100 | 100 |
 
-Tests: 175 backend, 87 frontend, 38 end-to-end across desktop and mobile viewports.
-Initial JavaScript is 167 kB gzipped; CI fails the build above 200 kB.
+Tests: 186 backend, 124 frontend, 62 end-to-end across desktop and mobile viewports.
+Initial JavaScript is 137 kB gzipped; CI fails the build above 200 kB.
 
 Accessibility is not a one-off audit — axe-core runs against every route in both themes on every
 CI run, and any WCAG 2.1 AA violation fails the build.

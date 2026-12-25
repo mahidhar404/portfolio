@@ -28,6 +28,7 @@ class SectionKey(models.TextChoices):
     EDUCATION = "education", "Education"
     SKILLS = "skills", "Skills"
     PROJECTS = "projects", "Projects"
+    BLOG = "blog", "Blog"
     CERTIFICATIONS = "certifications", "Certifications"
     PUBLICATIONS = "publications", "Publications"
     AWARDS = "awards", "Awards"
@@ -47,6 +48,7 @@ def default_sections() -> list[dict[str, Any]]:
             SectionKey.ABOUT,
             SectionKey.EXPERIENCE,
             SectionKey.PROJECTS,
+            SectionKey.BLOG,
             SectionKey.SKILLS,
             SectionKey.EDUCATION,
             SectionKey.CERTIFICATIONS,
@@ -81,6 +83,17 @@ class Orderable(TimeStamped):
     class Meta:
         abstract = True
         ordering = ["order", "-pk"]
+
+
+def unique_slug(instance: models.Model, text: str, *, fallback: str) -> str:
+    """Slugify ``text``, numbering it if another row of the same model has it."""
+    base = slugify(text)[:200] or fallback
+    others = type(instance)._default_manager.exclude(pk=instance.pk)
+    candidate, suffix = base, 2
+    while others.filter(slug=candidate).exists():
+        candidate = f"{base}-{suffix}"
+        suffix += 1
+    return candidate
 
 
 class Singleton(TimeStamped):
@@ -134,7 +147,12 @@ class SiteSettings(Singleton):
     og_image = models.ImageField(upload_to="site/", blank=True, null=True)
     primary_color = models.CharField(max_length=9, default="#1E4FD8")
     accent_color = models.CharField(max_length=9, default="#0EA5A4")
-    default_locale = models.CharField(max_length=2, choices=Locale.choices, default=Locale.EN)
+    default_locale = models.CharField(
+        max_length=2,
+        choices=Locale.choices,
+        default=Locale.EN,
+        help_text="Not used at the moment: the site is in English only.",
+    )
     analytics_id = models.CharField(
         max_length=80, blank=True, help_text="Plausible domain or GA4 measurement id."
     )
@@ -212,7 +230,12 @@ class Profile(Singleton):
     years_experience = models.PositiveSmallIntegerField(blank=True, null=True)
 
     resume_pdf_en = models.FileField(upload_to="resume/", blank=True, null=True)
-    resume_pdf_de = models.FileField(upload_to="resume/", blank=True, null=True)
+    resume_pdf_de = models.FileField(
+        upload_to="resume/",
+        blank=True,
+        null=True,
+        help_text="Not shown at the moment: the site is in English only.",
+    )
 
     class Meta:
         verbose_name = "Profile"
@@ -387,6 +410,12 @@ class Project(Orderable):
     metrics = models.JSONField(
         default=dict, blank=True, help_text='Headline numbers, e.g. {"latency": "-40%"}.'
     )
+    problem = models.TextField(blank=True, help_text="Who has the problem, and what it costs them.")
+    decision = models.TextField(
+        blank=True, help_text="One decision you made, and the alternative you rejected."
+    )
+    evidence = models.TextField(blank=True, help_text="How you know it works. Prefer a number.")
+    lesson = models.TextField(blank=True, help_text="Something that failed, and what you changed.")
 
     class Meta(Orderable.Meta):
         ordering = ["order", "-start_date", "-pk"]
@@ -396,16 +425,8 @@ class Project(Orderable):
 
     def save(self, *args: Any, **kwargs: Any) -> None:
         if not self.slug:
-            self.slug = self._unique_slug()
+            self.slug = unique_slug(self, self.title, fallback="project")
         super().save(*args, **kwargs)
-
-    def _unique_slug(self) -> str:
-        base = slugify(self.title)[:200] or "project"
-        candidate, suffix = base, 2
-        while Project.objects.filter(slug=candidate).exclude(pk=self.pk).exists():
-            candidate = f"{base}-{suffix}"
-            suffix += 1
-        return candidate
 
 
 class ProjectImage(models.Model):
@@ -538,6 +559,31 @@ class Talk(Orderable):
 
     def __str__(self) -> str:
         return self.title
+
+
+class Post(Orderable):
+    """A blog post. Untick *is published* to keep it as a draft."""
+
+    title = models.CharField(max_length=200)
+    slug = models.SlugField(max_length=220, unique=True, blank=True)
+    summary = models.CharField(max_length=300, help_text="One or two lines for the blog list.")
+    body = models.TextField(help_text="Markdown.")
+    published_on = models.DateField(default=timezone.localdate)
+
+    class Meta(Orderable.Meta):
+        ordering = ["-published_on", "-pk"]
+
+    def __str__(self) -> str:
+        return self.title
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        if not self.slug:
+            self.slug = unique_slug(self, self.title, fallback="post")
+        super().save(*args, **kwargs)
+
+    @property
+    def reading_minutes(self) -> int:
+        return max(1, round(len(self.body.split()) / 220))
 
 
 class ContactMessage(TimeStamped):

@@ -3,8 +3,8 @@ import { useEffect } from "react";
 import { bestForeground, ensureContrast, parseHex } from "./color";
 
 /** The theme grounds the brand colour has to stay legible against. */
-const LIGHT_GROUND = "#f4f6f9";
-const DARK_GROUND = "#0b0f15";
+const LIGHT_GROUND = "#f3f0f4";
+const DARK_GROUND = "#221d2a";
 
 /**
  * Deliberately above the 4.5:1 floor. The brand colour is also used as text on

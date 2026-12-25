@@ -30,33 +30,33 @@ export function EducationSection({ data, id, title, eyebrow }: SectionProps) {
                 />
               ) : null}
               <div className="min-w-0">
-                <h3 className="font-display text-lg leading-snug font-semibold">{entry.degree}</h3>
-                <p className="text-sm text-muted">{entry.institution}</p>
+                <h3 className="font-display text-xl leading-snug font-semibold">{entry.degree}</h3>
+                <p className="text-[0.98rem] text-muted">{entry.institution}</p>
               </div>
             </div>
 
-            <p className="tabular font-mono text-xs text-faint">
+            <p className="tabular text-[0.95rem] text-muted">
               {formatRange(entry.start_date, entry.end_date, t("common.present"), i18n.language)}
               {entry.location ? ` · ${entry.location}` : ""}
             </p>
 
             {entry.field_of_study ? (
-              <p className="text-sm text-muted">{entry.field_of_study}</p>
+              <p className="text-[0.98rem] text-muted">{entry.field_of_study}</p>
             ) : null}
 
             {entry.grade_value ? (
-              <p className="text-sm">
-                <span className="text-faint">{t("common.grade")}: </span>
+              <p className="text-[0.98rem]">
+                <span className="text-muted">{t("common.grade")}: </span>
                 <span className="tabular font-medium text-ink">{entry.grade_value}</span>
                 {entry.grade_scale_display ? (
-                  <span className="text-faint"> ({entry.grade_scale_display})</span>
+                  <span className="text-muted"> ({entry.grade_scale_display})</span>
                 ) : null}
               </p>
             ) : null}
 
             {entry.thesis_title ? (
-              <p className="text-sm">
-                <span className="text-faint">{t("common.thesis")}: </span>
+              <p className="text-[0.98rem]">
+                <span className="text-muted">{t("common.thesis")}: </span>
                 {entry.thesis_url ? (
                   <a
                     href={entry.thesis_url}
@@ -73,12 +73,12 @@ export function EducationSection({ data, id, title, eyebrow }: SectionProps) {
             ) : null}
 
             {entry.description ? (
-              <Markdown className="text-sm">{entry.description}</Markdown>
+              <Markdown className="text-[0.98rem]">{entry.description}</Markdown>
             ) : null}
 
             {entry.coursework && entry.coursework.length > 0 ? (
               <div>
-                <p className="mb-1.5 font-mono text-[11px] tracking-[0.12em] text-faint uppercase">
+                <p className="mb-1.5 font-display text-base font-medium text-muted">
                   {t("common.coursework")}
                 </p>
                 <div className="flex flex-wrap gap-1.5">

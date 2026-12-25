@@ -11,7 +11,7 @@ export function InterestsSection({ data, id, title, eyebrow }: SectionProps) {
         {data.interests.map((interest) => (
           <li
             key={interest.id}
-            className="rounded-full border border-rule bg-surface px-4 py-1.5 text-sm text-muted"
+            className="rounded-2xl bg-hue-soft px-5 py-2.5 font-display text-lg font-medium text-hue-deep"
           >
             {interest.name}
           </li>

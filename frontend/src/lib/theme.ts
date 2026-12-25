@@ -1,18 +1,20 @@
 /**
  * Theme handling.
  *
- * Three states, matching how the OS works: "light", "dark", and "system".
+ * Three choices: "dark", which is how the page is meant to be met, "light", and
+ * "system", which follows the OS.
  * The choice is applied to <html data-theme> before React mounts (see the inline
  * script in index.html) so there is never a flash of the wrong theme.
  */
+import { readPreference, writePreference } from "./storage";
+
 export type Theme = "light" | "dark" | "system";
 
 export const THEME_STORAGE_KEY = "portfolio-theme";
 
 export function readStoredTheme(): Theme {
-  if (typeof localStorage === "undefined") return "system";
-  const stored = localStorage.getItem(THEME_STORAGE_KEY);
-  return stored === "light" || stored === "dark" ? stored : "system";
+  const stored = readPreference(THEME_STORAGE_KEY);
+  return stored === "light" || stored === "system" ? stored : "dark";
 }
 
 export function applyTheme(theme: Theme): void {
@@ -22,15 +24,7 @@ export function applyTheme(theme: Theme): void {
   } else {
     root.setAttribute("data-theme", theme);
   }
-  try {
-    if (theme === "system") {
-      localStorage.removeItem(THEME_STORAGE_KEY);
-    } else {
-      localStorage.setItem(THEME_STORAGE_KEY, theme);
-    }
-  } catch {
-    /* private browsing — the theme still applies for this page view */
-  }
+  writePreference(THEME_STORAGE_KEY, theme);
 }
 
 export function resolveTheme(theme: Theme): "light" | "dark" {

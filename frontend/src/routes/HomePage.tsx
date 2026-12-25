@@ -41,7 +41,7 @@ export function HomePage() {
 
   if (isPending) {
     return (
-      <div className="mx-auto max-w-6xl px-5">
+      <div className="mx-auto max-w-7xl px-5">
         <SectionSkeleton />
         <SectionSkeleton />
       </div>
@@ -53,7 +53,7 @@ export function HomePage() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-5">
+    <div className="pb-10">
       <Hero data={data} />
 
       {data.section_order.filter(isSectionKey).map((key) => {

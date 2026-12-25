@@ -10,7 +10,7 @@ export function SectionBoundary({ children, name }: { children: ReactNode; name:
     <ErrorBoundary
       resetKey={name}
       fallback={(_error, reset) => (
-        <div className="my-8 rounded-lg border border-rule bg-surface p-5">
+        <div className="my-8 rounded-lg border border-rule bg-surface/90 p-5">
           <p className="font-medium text-ink">{t("error.sectionTitle")}</p>
           <p className="mt-1 text-sm text-muted">{t("error.sectionBody")}</p>
           <button

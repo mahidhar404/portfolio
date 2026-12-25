@@ -11,21 +11,21 @@ export function TalksSection({ data, id, title, eyebrow }: SectionProps) {
 
   return (
     <Section id={id} title={title} eyebrow={eyebrow}>
-      <ul className="divide-y divide-rule border-y border-rule">
+      <ul className="divide-y divide-rule rounded-panel bg-surface px-5 sm:px-6">
         {data.talks.map((talk) => (
           <li
             key={talk.id}
             className="print-break-inside-avoid flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-4"
           >
             <div className="min-w-0">
-              <h3 className="font-medium">{talk.title}</h3>
-              <p className="text-sm text-muted">
+              <h3 className="font-display text-xl font-semibold">{talk.title}</h3>
+              <p className="text-[0.98rem] text-muted">
                 {[talk.event, formatMonthYear(talk.date, i18n.language)]
                   .filter(Boolean)
                   .join(" · ")}
               </p>
             </div>
-            <div className="flex gap-4 text-sm">
+            <div className="flex gap-4 text-[0.98rem]">
               {talk.url ? (
                 <a
                   href={talk.url}

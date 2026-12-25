@@ -8,43 +8,58 @@ import { expect, test, type Page } from "@playwright/test";
  * that passes on white routinely fails on near-black.
  */
 
-const ROUTES = ["/", "/projects", "/resume"] as const;
+const ROUTES = [
+  "/",
+  "/projects",
+  "/projects/ledgerline",
+  "/blog",
+  "/blog/the-migration-nobody-noticed",
+  "/resume",
+  "/no-such-page",
+] as const;
 
 async function scan(page: Page) {
   return new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
 }
 
 for (const route of ROUTES) {
-  test(`${route} has no accessibility violations`, async ({ page }) => {
-    await page.goto(route);
-    await page.waitForLoadState("networkidle");
+  for (const theme of ["dark", "light"] as const) {
+    test(`${route} has no accessibility violations in the ${theme} theme`, async ({ page }) => {
+      await page.addInitScript((name) => localStorage.setItem("portfolio-theme", name), theme);
+      await page.goto(route);
+      await page.waitForLoadState("networkidle");
+      await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
 
-    const results = await scan(page);
-    expect(results.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.length} nodes)`)).toEqual(
-      [],
-    );
-  });
+      const results = await scan(page);
+      expect(results.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.length} nodes)`)).toEqual(
+        [],
+      );
+    });
+  }
 }
 
-test("the project detail page has no accessibility violations", async ({ page }) => {
-  await page.goto("/");
-  const href = await page.locator("section#projects a").first().getAttribute("href");
-  await page.goto(href ?? "/");
-  await page.waitForLoadState("networkidle");
-
-  const results = await scan(page);
-  expect(results.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
-});
-
-test("dark mode keeps contrast within AA", async ({ page }) => {
-  await page.goto("/");
-  await page.getByRole("radio", { name: /dark/i }).click();
+test("the résumé prints dark on white, whatever the theme", async ({ page }) => {
+  await page.goto("/resume");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await page.waitForLoadState("networkidle");
+  await page.emulateMedia({ media: "print" });
+  await expect(page.locator("h2").first()).toBeVisible();
 
   const results = await scan(page);
   expect(results.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
 });
+
+for (const theme of ["light", "dark"] as const) {
+  test(`an answer stays readable in the ${theme} theme`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    await page.getByRole("radio", { name: theme }).click();
+    await page.getByRole("searchbox").fill("latency");
+    await page.getByRole("searchbox").press("Enter");
+    await expect(page.locator("#answer li").first()).toBeVisible();
+    const results = await scan(page);
+    expect(results.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
+  });
+}
 
 test("the whole page is reachable with the keyboard alone", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name === "mobile", "keyboard navigation is a desktop concern");

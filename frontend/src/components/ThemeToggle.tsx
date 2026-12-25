@@ -21,7 +21,7 @@ export function ThemeToggle() {
     <div
       role="radiogroup"
       aria-label={t("theme.label")}
-      className="no-print flex rounded-full border border-rule bg-surface p-0.5"
+      className="no-print flex rounded-lg border border-rule p-0.5"
     >
       {OPTIONS.map((option) => (
         <button
@@ -32,14 +32,12 @@ export function ThemeToggle() {
           onClick={() => setTheme(option)}
           title={t(`theme.${option}`)}
           className={cn(
-            "rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors",
-            theme === option ? "bg-brand text-on-brand" : "text-muted hover:text-ink",
+            "rounded-md px-2.5 py-1 cursor-pointer font-display text-sm font-medium transition-colors",
+            theme === option ? "bg-raised text-ink" : "text-muted hover:text-ink",
           )}
         >
-          <span className="hidden sm:inline">{t(`theme.${option}`)}</span>
-          <span aria-hidden="true" className="sm:hidden">
-            {GLYPH[option]}
-          </span>
+          <span className="sr-only">{t(`theme.${option}`)}</span>
+          <span aria-hidden="true">{GLYPH[option]}</span>
         </button>
       ))}
     </div>

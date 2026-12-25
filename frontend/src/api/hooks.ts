@@ -5,12 +5,18 @@ import { useMutation, useQuery, type UseQueryResult } from "@tanstack/react-quer
 
 import { fetchApi, postJson } from "./client";
 import { fallbackPortfolio } from "./fallback";
-import { contactResponseSchema, parsePortfolio, parseProjectDetail } from "./schemas";
-import type { Portfolio, ProjectDetail } from "./types";
+import {
+  contactResponseSchema,
+  parsePortfolio,
+  parsePostDetail,
+  parseProjectDetail,
+} from "./schemas";
+import type { Portfolio, PostDetail, ProjectDetail } from "./types";
 
 export const queryKeys = {
   portfolio: ["portfolio"] as const,
   project: (slug: string) => ["project", slug] as const,
+  post: (slug: string) => ["post", slug] as const,
 };
 
 /**
@@ -37,6 +43,19 @@ export function useProject(slug: string): UseQueryResult<ProjectDetail, Error> {
     queryKey: queryKeys.project(slug),
     queryFn: () =>
       fetchApi(`/api/v1/projects/${encodeURIComponent(slug)}/`, parseProjectDetail, {
+        timeoutMs: 60_000,
+      }),
+    staleTime: 5 * 60 * 1000,
+    retry: 1,
+    enabled: slug.length > 0,
+  });
+}
+
+export function usePost(slug: string): UseQueryResult<PostDetail, Error> {
+  return useQuery({
+    queryKey: queryKeys.post(slug),
+    queryFn: () =>
+      fetchApi(`/api/v1/posts/${encodeURIComponent(slug)}/`, parsePostDetail, {
         timeoutMs: 60_000,
       }),
     staleTime: 5 * 60 * 1000,

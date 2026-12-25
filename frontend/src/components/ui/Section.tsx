@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 
+import { isSectionKey } from "@/api/types";
 import { cn } from "@/lib/cn";
+import { SECTION_HUE } from "@/sections/hues";
 
 interface SectionProps {
   id: string;
@@ -15,21 +17,22 @@ export function Section({ id, title, eyebrow, children, className }: SectionProp
   return (
     <section
       id={id}
+      data-hue={isSectionKey(id) ? SECTION_HUE[id] : "marigold"}
       aria-labelledby={`${id}-heading`}
-      className={cn("scroll-mt-24 py-14 md:py-20", className)}
+      className={cn("mx-auto max-w-7xl scroll-mt-16 px-5 py-16 md:py-28", className)}
     >
-      <header className="mb-8 flex flex-col gap-2">
-        {eyebrow ? (
-          <p className="font-mono text-[11px] tracking-[0.16em] text-brand uppercase">{eyebrow}</p>
-        ) : null}
-        <h2
-          id={`${id}-heading`}
-          className="font-display text-3xl leading-tight font-semibold tracking-tight text-balance md:text-4xl"
-        >
-          {title}
-        </h2>
-      </header>
-      {children}
+      <div className="grid gap-x-12 gap-y-8 lg:grid-cols-[17rem_minmax(0,1fr)]">
+        <header className="lg:sticky lg:top-24 lg:self-start">
+          <h2
+            id={`${id}-heading`}
+            className="font-display text-4xl leading-none font-extrabold text-balance md:text-5xl lg:text-[2.6rem]"
+          >
+            {title}
+          </h2>
+          {eyebrow ? <p className="mt-2 text-hue-deep">{eyebrow}</p> : null}
+        </header>
+        <div className="min-w-0">{children}</div>
+      </div>
     </section>
   );
 }

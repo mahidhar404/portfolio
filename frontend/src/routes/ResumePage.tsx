@@ -26,12 +26,10 @@ export function ResumePage() {
   if (isError) return <LoadFailure error={error} onRetry={() => void refetch()} />;
 
   const { profile, settings } = data;
-  const resumeFile = i18n.language.startsWith("de")
-    ? (profile.resume_pdf_de ?? profile.resume_pdf_en)
-    : (profile.resume_pdf_en ?? profile.resume_pdf_de);
+  const resumeFile = profile.resume_pdf_en;
 
   return (
-    <div className="mx-auto max-w-3xl px-5 py-10 print:px-0 print:py-0">
+    <div className="resume-plain mx-auto max-w-3xl px-5 py-10 print:px-0 print:py-0">
       <div className="no-print mb-8 flex flex-wrap gap-3">
         <button
           type="button"

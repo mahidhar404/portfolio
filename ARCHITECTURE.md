@@ -63,7 +63,7 @@ Three abstract bases carry the conventions:
 - **`Singleton`** — enforces exactly one row for `SiteSettings` and `Profile`, hides add/delete in
   the admin, and redirects the changelist straight to the object.
 
-Sixteen content models cover the union of German *Lebenslauf* and Indian/global resume conventions.
+Seventeen content models cover the union of German *Lebenslauf* and Indian/global resume conventions.
 Two of them exist specifically because of German convention: `Language` with CEFR levels, and
 `Reference`. `Profile` carries the personal-details block (date and place of birth, nationality,
 marital status), all individually nullable.
@@ -91,6 +91,7 @@ that the field is blank.
 |---|---|
 | `GET /api/v1/portfolio/` | The whole site, one request, ETag + `Cache-Control`. |
 | `GET /api/v1/projects/{slug}/` | Full case study, gallery, long description. |
+| `GET /api/v1/posts/{slug}/` | One blog post with its body. |
 | `GET /api/v1/<section>/` | Filterable, searchable, paginated list per model. |
 | `POST /api/v1/contact/` | Public, throttled, honeypot-protected. |
 | `PUT`/`PATCH`/`DELETE` | Any model, `IsAdminUser` + token. |
@@ -110,22 +111,23 @@ and push a pointless null check into every component.
 ```
 src/
 ├── api/         generated types, typed client, Zod guards, query hooks, fallback snapshot
-├── components/  Header, Hero, CommandPalette, ProjectCard, error boundaries, ui/ primitives
+├── components/  Header, Hero, CommandPalette, ProjectCard, PostList, error boundaries, ui/ primitives
 ├── sections/    one component per resume section + the registry
-├── routes/      HomePage, ProjectsPage, ProjectDetailPage, ResumePage, NotFoundPage
+├── routes/      HomePage, ProjectsPage, ProjectDetailPage, BlogPage, BlogPostPage, ResumePage, NotFoundPage
+├── field/       the 3D backdrop: point forms, the kolam sculpture, the WebGL loop
+├── ask/         "Find proof": search over the portfolio's own facts, in the browser
 ├── lib/         formatting, theme, scroll-spy, document head, brand colours
-└── i18n/        EN and DE chrome strings (content always comes from the API)
+└── i18n/        chrome strings (content always comes from the API)
 ```
 
 **Code splitting.** The homepage ships in the initial bundle; every other route is `lazy()`. The
 markdown renderer is lazy too — 31 kB gzipped is too much to spend before first paint, and while it
 loads the raw text renders with `white-space: pre-line` so the box keeps roughly its final height.
-Initial JS is ~167 kB gzipped and CI fails the build above 200 kB.
+Initial JS is ~137 kB gzipped and CI fails the build above 200 kB.
 
-**Theme.** Three states, matching the OS: `light`, `dark`, and `system`. Tokens are defined on bare
-`:root`, redefined under `@media (prefers-color-scheme: dark)` guarded with
-`:root:not([data-theme="light"])`, and again under `:root[data-theme="dark"]`. So an explicit choice
-beats the OS in both directions, and the un-stamped "system" state still resolves correctly.
+**Theme.** Three choices: `dark` (the default), `light`, and `system`. Each
+token is one `light-dark(day, night)` pair, resolved by the browser from `color-scheme`, which follows
+the OS unless `data-theme` on `:root` says otherwise. There is no second block of overrides.
 
 **Brand colours** are pushed from `SiteSettings` into CSS custom properties at runtime. Colour is
 content; changing it should not need a deploy.
@@ -149,9 +151,9 @@ build.
 
 | Layer | Tool | Count | What it protects |
 |---|---|---|---|
-| Backend | pytest + factory_boy | 175 | Models, privacy, permissions, throttling, import idempotency, admin pages, aggregate query count |
-| Frontend | Vitest + RTL + MSW | 66 | Sections, empty states, contract guards, theme, palette, contact form |
-| E2E | Playwright | 25 | Real build + real API, desktop and mobile, no horizontal scroll, no console errors |
+| Backend | pytest + factory_boy | 186 | Models, privacy, permissions, throttling, import idempotency, admin pages, aggregate query count |
+| Frontend | Vitest + RTL + MSW | 124 | Sections, empty states, contract guards, theme, palette, contact form |
+| E2E | Playwright | 62 | Real build + real API, desktop and mobile, no horizontal scroll, no console errors |
 
 Three tests are load-bearing for the project's central claims:
 
@@ -163,7 +165,8 @@ Three tests are load-bearing for the project's central claims:
 
 ## Measured results
 
-Lighthouse against a production build (`vite preview`, snapshot baked in):
+Lighthouse against a production build (`vite preview`, snapshot baked in). These numbers predate the
+3D redesign and have not been measured again:
 
 | Category | Desktop | Mobile |
 |---|---|---|

@@ -419,6 +419,22 @@
           "metrics": {
             "type": "object"
           },
+          "problem": {
+            "type": "string",
+            "default": ""
+          },
+          "decision": {
+            "type": "string",
+            "default": ""
+          },
+          "evidence": {
+            "type": "string",
+            "default": ""
+          },
+          "lesson": {
+            "type": "string",
+            "default": ""
+          },
           "skills": {
             "type": "array",
             "items": {
@@ -642,6 +658,37 @@
           "slides_url": {
             "type": "string",
             "default": ""
+          }
+        }
+      }
+    },
+    "posts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "title",
+          "summary",
+          "body",
+          "published_on"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "published_on": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "is_published": {
+            "type": "boolean"
           }
         }
       }

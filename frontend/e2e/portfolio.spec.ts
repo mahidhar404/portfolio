@@ -81,17 +81,11 @@ test.describe("navigation", () => {
 test.describe("preferences", () => {
   test("theme choice applies and survives a reload", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("radio", { name: /dark/i }).click();
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await page.getByRole("radio", { name: /light/i }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
 
     await page.reload();
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  });
-
-  test("switching to German translates the chrome", async ({ page }) => {
-    await page.goto("/");
-    await page.getByRole("radio", { name: "de" }).click();
-    await expect(page.getByRole("heading", { name: "Berufserfahrung" })).toBeVisible();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   });
 });
 
@@ -143,5 +137,31 @@ test.describe("command palette", () => {
     await expect(page.getByRole("dialog")).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(page.getByRole("dialog")).toHaveCount(0);
+  });
+});
+
+test.describe("asking the portfolio", () => {
+  test("quotes evidence with its source, and refuses without any", async ({ page }) => {
+    await page.goto("/");
+    const box = page.getByRole("searchbox");
+    await box.fill("Can you cut latency?");
+    await box.press("Enter");
+    const evidence = page.locator("#answer li");
+    await expect(evidence.first()).toContainText(/latency/i);
+    await expect(evidence.first().getByRole("link")).toHaveAttribute("href", /^\/(#|projects)/);
+
+    await box.fill("Can you fly a helicopter?");
+    await box.press("Enter");
+    await expect(page.getByText(/nothing on this page backs that up/i)).toBeVisible();
+    await expect(evidence).toHaveCount(0);
+  });
+});
+
+test.describe("blog", () => {
+  test("opens a post from the list", async ({ page }) => {
+    await page.goto("/blog");
+    await page.getByRole("link", { name: /the migration nobody noticed/i }).click();
+    await expect(page).toHaveURL(/\/blog\//);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(/migration nobody noticed/i);
   });
 });

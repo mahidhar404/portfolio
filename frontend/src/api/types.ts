@@ -27,6 +27,8 @@ export type Award = Schemas["Award"];
 export type Language = Schemas["Language"];
 export type Volunteering = Schemas["Volunteering"];
 export type Interest = Schemas["Interest"];
+export type PostList = Schemas["PostList"];
+export type PostDetail = Schemas["PostDetail"];
 export type Talk = Schemas["Talk"];
 export type Reference = Schemas["Reference"];
 export type SectionConfig = Schemas["SectionConfig"];
@@ -38,6 +40,7 @@ export const SECTION_KEYS = [
   "education",
   "skills",
   "projects",
+  "blog",
   "certifications",
   "publications",
   "awards",
